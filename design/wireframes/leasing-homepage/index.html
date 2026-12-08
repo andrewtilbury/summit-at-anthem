@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Summit at Anthem — Leasing Wireframe</title>
   <style>
+    @font-face {
+      font-family: "Ethic Serif";
+      src: url("./assets/fonts/ethic-serif/EthicSerif-Regular.woff") format("woff");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Neue Swiss";
+      src: url("./assets/fonts/neue-swiss/NeueSwiss-Medium.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+    }
     :root {
       --ink: #292929;
       --muted: #666;
@@ -21,7 +35,7 @@
     body {
       margin: 0;
       color: var(--ink);
-      font: 16px/1.5 "Trebuchet MS", Arial, sans-serif;
+      font: 500 16px/1.5 "Neue Swiss", Arial, sans-serif;
       background-color: #fafafa;
       background-image: radial-gradient(#d8d8d8 1px, transparent 1px);
       background-size: 18px 18px;
@@ -39,8 +53,10 @@
       min-height: 76px; display: flex; align-items: center;
       justify-content: space-between; gap: 22px;
     }
-    .wordmark { font-weight: 800; letter-spacing: .04em; line-height: 1.05; }
-    .wordmark small { display:block; margin-top: 5px; font-size: 10px; letter-spacing: .18em; }
+    .wordmark { display:inline-block; color:var(--ink); text-decoration:none; line-height:1; }
+    .wordmark-primary { display:block; white-space:nowrap; font:400 25px/.95 "Ethic Serif", Georgia, serif; letter-spacing:-.035em; }
+    .wordmark-secondary { display:block; width:100%; margin-top:3px; font:500 9px/1 "Neue Swiss", Arial, sans-serif; letter-spacing:.12em; text-align:justify; text-align-last:justify; white-space:nowrap; }
+    .wordmark small { display:block; margin-top:6px; font:500 8px/1.2 "Neue Swiss", Arial, sans-serif; letter-spacing:.13em; }
     nav { display:flex; align-items:center; gap: 26px; }
     nav a { font-size: 14px; text-decoration-thickness: 1px; text-underline-offset: 4px; }
     .button {
@@ -56,9 +72,9 @@
     .button.small { min-height: 38px; padding: 6px 12px; font-size: 13px; }
     .eyebrow { margin:0 0 10px; font-size: 11px; font-weight:800; text-transform:uppercase; letter-spacing:.17em; color:var(--muted); }
     h1,h2,h3,p { margin-top:0; }
-    h1 { max-width: 740px; margin-bottom:18px; font-size:clamp(42px,7vw,76px); line-height:.98; letter-spacing:-.055em; }
-    h2 { margin-bottom:12px; font-size:clamp(30px,4vw,46px); line-height:1.02; letter-spacing:-.035em; }
-    h3 { margin-bottom:7px; font-size:19px; line-height:1.15; }
+    h1 { max-width: 740px; margin-bottom:18px; font:400 clamp(42px,7vw,76px)/.98 "Ethic Serif", Georgia, serif; letter-spacing:-.035em; }
+    h2 { margin-bottom:12px; font:400 clamp(30px,4vw,46px)/1.02 "Ethic Serif", Georgia, serif; letter-spacing:-.025em; }
+    h3 { margin-bottom:7px; font:400 19px/1.15 "Ethic Serif", Georgia, serif; }
     .hero { padding: 64px 0 46px; background:rgba(255,255,255,.88); border-bottom:2px solid var(--ink); }
     .hero-grid { display:grid; grid-template-columns: 1.05fr .95fr; gap:48px; align-items:center; }
     .hero-copy p { max-width: 560px; color:#505050; font-size:18px; }
@@ -188,8 +204,9 @@
     @media(max-width:480px) {
       nav { gap:9px; }
       nav a { font-size:11px; }
-      .wordmark { font-size:13px; }
-      .wordmark small { font-size:8px; }
+      .wordmark-primary { font-size:20px; }
+      .wordmark-secondary { font-size:7.5px; }
+      .wordmark small { font-size:6.5px; }
       .hero-copy p { font-size:16px; }
       .amenities-grid { grid-template-columns:1fr; }
       .amenity { min-height:unset; }
@@ -208,7 +225,7 @@
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#top" aria-label="Summit at Anthem home">SUMMIT AT ANTHEM<small>OFFICE SPACE · HENDERSON, NEVADA</small></a>
+      <a class="wordmark" href="#top" aria-label="Summit at Anthem home"><span class="wordmark-primary">SUMMIT</span><span class="wordmark-secondary">AT ANTHEM</span><small>OFFICE SPACE · HENDERSON, NEVADA</small></a>
       <nav aria-label="Main navigation">
         <a href="#availability">Availability</a>
         <a href="#amenities">Amenities</a>

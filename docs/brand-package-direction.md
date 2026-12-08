@@ -169,3 +169,15 @@ The next visual prototype should make it easy to understand the offer, locate Su
 | Selected module / action accent | Copper | `#AE6944` |
 
 These values are working approximations from the concept board. Keep to these four colors in the next round; tune the values against real building photography before finalizing the identity.
+
+
+## Approved type system
+
+**Owner-selected font families:** Ethic Serif and Neue Swiss, based on the supplied type-system reference. The earlier script-font exploration is superseded.
+
+| Use | Typeface | File used in the prototype |
+| --- | --- | --- |
+| Main logo “SUMMIT” and display headlines | Ethic Serif Regular | `EthicSerif-Regular.woff` |
+| Main logo “AT ANTHEM,” labels, body, and interface text | Neue Swiss Medium | `NeueSwiss-Medium.woff2` |
+
+The two-line wordmark should align to equal widths, with “AT ANTHEM” tracked/justified to the width of “SUMMIT.” The supplied font files are installed in the static wireframe at `design/wireframes/leasing-homepage/assets/fonts/` and loaded through local `@font-face` declarations. When a production app is scaffolded, copy them into its public font asset directory and retain the same family and weight mappings. The owner confirms web-use licenses are held for both families.
