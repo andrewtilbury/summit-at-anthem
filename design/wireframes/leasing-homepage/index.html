@@ -35,7 +35,9 @@
     body {
       margin: 0;
       color: var(--ink);
-      font: 500 16px/1.5 "Neue Swiss", Arial, sans-serif;
+      font: 500 16px/1.55 "Neue Swiss", Arial, sans-serif;
+      font-kerning: normal;
+      -webkit-font-smoothing: antialiased;
       background-color: #fafafa;
       background-image: radial-gradient(#d8d8d8 1px, transparent 1px);
       background-size: 18px 18px;
@@ -54,27 +56,28 @@
       justify-content: space-between; gap: 22px;
     }
     .wordmark { display:inline-block; color:var(--ink); text-decoration:none; line-height:1; }
-    .wordmark-primary { display:block; white-space:nowrap; font:400 25px/.95 "Ethic Serif", Georgia, serif; letter-spacing:-.035em; }
-    .wordmark-secondary { display:block; width:100%; margin-top:3px; font:500 9px/1 "Neue Swiss", Arial, sans-serif; letter-spacing:.12em; text-align:justify; text-align-last:justify; white-space:nowrap; }
-    .wordmark small { display:block; margin-top:6px; font:500 8px/1.2 "Neue Swiss", Arial, sans-serif; letter-spacing:.13em; }
+    .wordmark-primary { display:block; white-space:nowrap; font:400 27px/.92 "Ethic Serif", Georgia, serif; letter-spacing:-.025em; }
+    .wordmark-secondary { display:flex; justify-content:space-between; align-items:center; width:100%; margin-top:4px; font:500 9px/1 "Neue Swiss", Arial, sans-serif; letter-spacing:.15em; white-space:nowrap; }
+    .wordmark small { display:block; margin-top:7px; font:500 8px/1.2 "Neue Swiss", Arial, sans-serif; letter-spacing:.12em; }
     nav { display:flex; align-items:center; gap: 26px; }
     nav a { font-size: 14px; text-decoration-thickness: 1px; text-underline-offset: 4px; }
     .button {
       display:inline-flex; align-items:center; justify-content:center; gap: 8px;
       min-height: 44px; padding: 9px 17px;
       border: 2px solid var(--ink); border-radius: 8px;
-      background: #fff; color: var(--ink); font-weight: 700;
+      background: #fff; color: var(--ink); font:500 11px/1.2 "Neue Swiss", Arial, sans-serif;
+      letter-spacing:.11em; text-transform:uppercase;
       cursor:pointer; text-decoration:none; box-shadow: 2px 2px 0 var(--ink);
       transition: transform .15s ease, box-shadow .15s ease;
     }
     .button:hover { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--ink); }
     .button.primary { background: var(--ink); color: white; }
-    .button.small { min-height: 38px; padding: 6px 12px; font-size: 13px; }
-    .eyebrow { margin:0 0 10px; font-size: 11px; font-weight:800; text-transform:uppercase; letter-spacing:.17em; color:var(--muted); }
+    .button.small { min-height: 38px; padding: 6px 12px; font-size: 10px; }
+    .eyebrow { margin:0 0 10px; font:500 10px/1.4 "Neue Swiss", Arial, sans-serif; text-transform:uppercase; letter-spacing:.18em; color:var(--muted); }
     h1,h2,h3,p { margin-top:0; }
-    h1 { max-width: 740px; margin-bottom:18px; font:400 clamp(42px,7vw,76px)/.98 "Ethic Serif", Georgia, serif; letter-spacing:-.035em; }
-    h2 { margin-bottom:12px; font:400 clamp(30px,4vw,46px)/1.02 "Ethic Serif", Georgia, serif; letter-spacing:-.025em; }
-    h3 { margin-bottom:7px; font:400 19px/1.15 "Ethic Serif", Georgia, serif; }
+    h1 { max-width: 740px; margin-bottom:22px; font:400 clamp(44px,7vw,78px)/.98 "Ethic Serif", Georgia, serif; letter-spacing:-.035em; }
+    h2 { margin-bottom:15px; font:400 clamp(32px,4vw,48px)/1.04 "Ethic Serif", Georgia, serif; letter-spacing:-.02em; }
+    h3 { margin-bottom:8px; font:400 21px/1.18 "Ethic Serif", Georgia, serif; }
     .hero { padding: 64px 0 46px; background:rgba(255,255,255,.88); border-bottom:2px solid var(--ink); }
     .hero-grid { display:grid; grid-template-columns: 1.05fr .95fr; gap:48px; align-items:center; }
     .hero-copy p { max-width: 560px; color:#505050; font-size:18px; }
@@ -205,7 +208,7 @@
       nav { gap:9px; }
       nav a { font-size:11px; }
       .wordmark-primary { font-size:20px; }
-      .wordmark-secondary { font-size:7.5px; }
+      .wordmark-secondary { font-size:7px; letter-spacing:.12em; }
       .wordmark small { font-size:6.5px; }
       .hero-copy p { font-size:16px; }
       .amenities-grid { grid-template-columns:1fr; }
@@ -225,7 +228,7 @@
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#top" aria-label="Summit at Anthem home"><span class="wordmark-primary">SUMMIT</span><span class="wordmark-secondary">AT ANTHEM</span><small>OFFICE SPACE · HENDERSON, NEVADA</small></a>
+      <a class="wordmark" href="#top" aria-label="Summit at Anthem home"><span class="wordmark-primary">SUMMIT</span><span class="wordmark-secondary"><span>AT</span><span>ANTHEM</span></span><small>OFFICE SPACE · HENDERSON, NEVADA</small></a>
       <nav aria-label="Main navigation">
         <a href="#availability">Availability</a>
         <a href="#amenities">Amenities</a>
