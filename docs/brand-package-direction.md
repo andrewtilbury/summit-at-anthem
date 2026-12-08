@@ -1,6 +1,6 @@
 # Summit at Anthem — Brand Package Direction
 
-**Status:** Working exploration for review; no logo, palette, or public-facing claim is final.  
+**Status:** Room to Grow selected as the lead concept for visual exploration; no logo, palette, or public-facing claim is final.  
 **Project:** Summit at Anthem commercial leasing website  
 **Source:** Owner feedback on the leasing comparables and current project facts.
 
@@ -27,7 +27,7 @@ The primary audience is local professional firms and growing businesses looking 
 
 ## Three creative territories
 
-### A. Room to Grow — recommended
+### A. Room to Grow — selected lead direction
 
 **Core idea:** A company can find the right-sized office at Summit today and remain at the same address as its needs change.
 
@@ -71,7 +71,7 @@ The primary audience is local professional firms and growing businesses looking 
 
 ## Recommendation
 
-Use **Room to Grow** as the lead brand territory. It speaks to a specific leasing benefit, gives the availability table and interactive plan a coherent visual grammar, and supports the user's interest in companies growing into larger suites.
+Use the selected **Room to Grow** concept as the lead brand territory. It speaks to a specific leasing benefit, gives the availability table and interactive plan a coherent visual grammar, and supports the user's interest in companies growing into larger suites.
 
 Bring in the **custom local map** from Anthem in Reach as a supporting information device. Use the photographic standards of The 2026 Renewal for every major image. Keep the page centered on one clear brand idea rather than mixing three unrelated visual motifs.
 
@@ -99,3 +99,11 @@ Do not publish an undated or unapproved price. Do not promise every suite has th
 ## Next production step
 
 Develop a compact visual identity prototype for the recommended territory: wordmark direction, candidate typography and color, a suite-plan graphic treatment, a map treatment, and a hero/availability page sample. Use approved building photography where available; mark any missing imagery as a production requirement. Present that prototype for review before turning the direction into final logo files and a brand guide.
+
+
+## Owner direction and concept-board caveat
+
+- Owner selected **Room to Grow** for the next visual exploration.
+- Three concept boards were generated: Suite Grid, Anthem in Reach, and 2026 Renewal. They illustrate art direction only.
+- Any suite number, square-footage figure, map geography, address, or building photography visible in those generated boards is invented placeholder content. Do not use those details on the site or treat the images as depictions of the actual Summit property.
+- Production mockups must use verified suite data, a fact-checked local map, and approved photographs of the actual building. Keep **Schedule a Tour** as the primary conversion action.
