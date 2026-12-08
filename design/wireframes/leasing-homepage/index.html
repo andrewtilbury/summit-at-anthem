@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summit at Anthem — Leasing Wireframe</title>
+  <style>
+    :root {
+      --ink: #292929;
+      --muted: #666;
+      --line: #8a8a8a;
+      --paper: #fff;
+      --soft: #f2f2f2;
+      --wash: #e7e7e7;
+      --blue: #315b73;
+      --radius: 9px;
+      --page: min(1120px, calc(100% - 40px));
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 16px/1.5 "Trebuchet MS", Arial, sans-serif;
+      background-color: #fafafa;
+      background-image: radial-gradient(#d8d8d8 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    .wrap { width: var(--page); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 5;
+      background: rgba(255,255,255,.96);
+      border-bottom: 2px solid var(--ink);
+    }
+    .header-inner {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 22px;
+    }
+    .wordmark { font-weight: 800; letter-spacing: .04em; line-height: 1.05; }
+    .wordmark small { display:block; margin-top: 5px; font-size: 10px; letter-spacing: .18em; }
+    nav { display:flex; align-items:center; gap: 26px; }
+    nav a { font-size: 14px; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .button {
+      display:inline-flex; align-items:center; justify-content:center; gap: 8px;
+      min-height: 44px; padding: 9px 17px;
+      border: 2px solid var(--ink); border-radius: 8px;
+      background: #fff; color: var(--ink); font-weight: 700;
+      cursor:pointer; text-decoration:none; box-shadow: 2px 2px 0 var(--ink);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .button:hover { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--ink); }
+    .button.primary { background: var(--ink); color: white; }
+    .button.small { min-height: 38px; padding: 6px 12px; font-size: 13px; }
+    .eyebrow { margin:0 0 10px; font-size: 11px; font-weight:800; text-transform:uppercase; letter-spacing:.17em; color:var(--muted); }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width: 740px; margin-bottom:18px; font-size:clamp(42px,7vw,76px); line-height:.98; letter-spacing:-.055em; }
+    h2 { margin-bottom:12px; font-size:clamp(30px,4vw,46px); line-height:1.02; letter-spacing:-.035em; }
+    h3 { margin-bottom:7px; font-size:19px; line-height:1.15; }
+    .hero { padding: 64px 0 46px; background:rgba(255,255,255,.88); border-bottom:2px solid var(--ink); }
+    .hero-grid { display:grid; grid-template-columns: 1.05fr .95fr; gap:48px; align-items:center; }
+    .hero-copy p { max-width: 560px; color:#505050; font-size:18px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin:25px 0 22px; }
+    .hero-note { font-size:12px!important; margin:0; }
+    .building-sketch {
+      min-height: 340px; padding:25px; background:#f3f3f3;
+      border:2px solid var(--ink); border-radius: 12px 7px 12px 6px;
+      box-shadow: 5px 5px 0 var(--ink); position:relative; overflow:hidden;
+    }
+    .building-sketch:before { content:""; position:absolute; inset:16px; border:1px dashed #888; pointer-events:none; }
+    .building { position:relative; display:grid; gap:10px; min-height:275px; align-content:center; }
+    .building-label { display:flex; justify-content:space-between; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#555; }
+    .floor { display:grid; grid-template-columns: 1fr 1.5fr 1fr; gap:8px; min-height:80px; }
+    .floor span { display:grid; place-items:center; text-align:center; border:2px solid #777; background:#fff; padding:8px; font-size:12px; font-weight:700; }
+    .floor span:nth-child(2) { background:#e4e4e4; }
+    .tower { position:absolute; right:16%; top:-7px; width:27%; height:26px; border:2px solid var(--ink); background:#ddd; }
+    .stat-strip { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:2px solid var(--ink); background:#fff; }
+    .stat { padding:18px 14px; text-align:center; border-right:1px solid #aaa; }
+    .stat:last-child { border:0; }
+    .stat strong { display:block; font-size:14px; }
+    .stat span { display:block; margin-top:3px; color:#666; font-size:11px; }
+    section { padding:70px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:27px; }
+    .section-head p { max-width:520px; margin:0; color:var(--muted); }
+    .availability { background:rgba(255,255,255,.92); border-block:2px solid var(--ink); }
+    .availability-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:24px; align-items:start; }
+    .panel { border:2px solid var(--ink); border-radius:9px; background:#fff; overflow:hidden; }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; background:#eee; border-bottom:1px solid #aaa; }
+    .panel-head strong { font-size:14px; }
+    .toggle-row { display:flex; gap:6px; flex-wrap:wrap; }
+    .toggle {
+      border:1px solid #555; border-radius:6px; padding:6px 10px; background:white;
+      cursor:pointer; font-size:12px; font-weight:700;
+    }
+    .toggle[aria-pressed="true"] { background:var(--ink); color:white; }
+    .plan { padding:18px; }
+    .plan-caption { display:flex; justify-content:space-between; gap:10px; color:#666; font-size:11px; margin-bottom:12px; }
+    .plan-map { display:grid; gap:8px; min-height:255px; padding:13px; border:1px dashed #888; background:#f8f8f8; }
+    .plan-room-row { display:grid; grid-template-columns:1.2fr .8fr 1fr; gap:8px; }
+    .room {
+      display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px;
+      min-height:76px; padding:8px; text-align:center;
+      border:2px solid #666; background:#fff; border-radius:5px;
+      cursor:pointer; font-size:12px; font-weight:700; transition:background .15s,color .15s;
+    }
+    .room small { font-size:10px; font-weight:400; color:#555; }
+    .room:hover,.room.selected { background:#333; color:white; }
+    .room:hover small,.room.selected small { color:#eee; }
+    .room.common { border-style:dashed; background:#e8e8e8; cursor:default; }
+    .room.common small { color:#555; }
+    .room.empty { border-style:dotted; color:#666; font-weight:500; }
+    .suite-list { border-top:1px solid #aaa; }
+    .suite-list table { width:100%; border-collapse:collapse; font-size:13px; }
+    th,td { padding:12px 10px; text-align:left; border-bottom:1px solid #ddd; }
+    th { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#555; background:#fafafa; }
+    tr:last-child td { border-bottom:0; }
+    .suite-link { padding:0; border:0; background:none; color:var(--blue); text-decoration:underline; font-weight:800; cursor:pointer; }
+    .fit-tag { display:inline-block; padding:3px 7px; border:1px solid #888; border-radius:20px; color:#555; font-size:10px; white-space:nowrap; }
+    .note { margin:0; padding:11px 14px; border-top:1px solid #aaa; background:#f6f6f6; color:#555; font-size:11px; }
+    .detail-box { margin-top:14px; padding:14px; border:1px dashed #777; background:#f8f8f8; font-size:13px; }
+    .detail-box strong { display:block; margin-bottom:4px; font-size:15px; }
+    .amenities-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .amenity { min-height:140px; padding:18px; background:#fff; border:2px solid var(--ink); border-radius:8px; box-shadow:3px 3px 0 #777; }
+    .amenity .symbol { width:34px; height:34px; display:grid; place-items:center; margin-bottom:15px; border:1px solid #777; border-radius:50%; font-size:14px; font-weight:700; }
+    .amenity p { margin:0; color:#666; font-size:13px; }
+    .reno { background:#eee; border-block:2px solid var(--ink); }
+    .reno-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center; }
+    .reno-sketch { min-height:250px; padding:20px; display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#fff; border:2px solid var(--ink); border-radius:10px; }
+    .reno-sketch div { min-height:92px; border:1px dashed #777; display:grid; place-items:center; text-align:center; padding:10px; font-size:12px; }
+    .reno-copy ul { padding-left:20px; margin:22px 0; }
+    .reno-copy li { padding:5px 0; }
+    .location { background:rgba(255,255,255,.92); }
+    .location-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:24px; }
+    .map-card { min-height:330px; display:grid; place-items:center; padding:20px; border:2px solid var(--ink); background:#eee; position:relative; overflow:hidden; }
+    .map-lines { position:absolute; inset:0; opacity:.8; background:
+      linear-gradient(25deg,transparent 47%,#b8b8b8 48%,#b8b8b8 50%,transparent 51%),
+      linear-gradient(150deg,transparent 44%,#c4c4c4 45%,#c4c4c4 47%,transparent 48%),
+      linear-gradient(90deg,transparent 55%,#c7c7c7 56%,#c7c7c7 58%,transparent 59%); }
+    .map-pin { position:relative; padding:13px 16px; border:2px solid var(--ink); background:#fff; text-align:center; box-shadow:3px 3px 0 var(--ink); }
+    .map-pin strong { display:block; }
+    .map-pin small { font-size:11px; }
+    .mobility { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .mobility div { padding:15px; border:1px solid #777; background:white; }
+    .mobility strong { display:block; font-size:20px; }
+    .mobility span { color:#666; font-size:11px; }
+    .landmarks { margin-top:14px; padding:15px; border:1px dashed #777; background:#fafafa; }
+    .landmarks p { margin:5px 0; color:#555; font-size:12px; }
+    .tour { padding:65px 0; color:white; background:#333; }
+    .tour-grid { display:grid; grid-template-columns:1fr auto; gap:25px; align-items:center; }
+    .tour .eyebrow,.tour p { color:#ddd; }
+    .tour h2 { max-width:650px; }
+    .tour .button { border-color:white; box-shadow:2px 2px 0 white; }
+    footer { padding:23px 0; background:#fff; border-top:2px solid var(--ink); font-size:12px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:18px; }
+    .modal { position:fixed; inset:0; z-index:10; display:none; place-items:center; padding:18px; background:rgba(0,0,0,.55); }
+    .modal.open { display:grid; }
+    .modal-card { width:min(520px,100%); padding:24px; background:#fff; border:2px solid var(--ink); border-radius:10px; box-shadow:6px 6px 0 #111; }
+    .modal-top { display:flex; justify-content:space-between; align-items:start; gap:20px; }
+    .close { border:1px solid #777; background:#fff; border-radius:5px; padding:5px 9px; cursor:pointer; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    label { display:block; margin-bottom:5px; font-size:12px; font-weight:700; }
+    input,select,textarea { width:100%; padding:10px; border:1px solid #777; border-radius:5px; background:white; }
+    .full { grid-column:1/-1; }
+    .form-actions { margin-top:15px; display:flex; justify-content:flex-end; }
+    .toast { position:fixed; bottom:20px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; z-index:20; padding:12px 16px; color:white; background:#222; border-radius:6px; transition:.2s; font-size:13px; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media(max-width:780px) {
+      :root { --page: min(100% - 28px, 600px); }
+      .header-inner { min-height:66px; }
+      nav { gap:12px; }
+      nav a { font-size:12px; }
+      .header-tour { display:none; }
+      .hero { padding:42px 0 32px; }
+      .hero-grid,.availability-grid,.reno-grid,.location-grid { grid-template-columns:1fr; }
+      .hero-grid { gap:30px; }
+      .building-sketch { min-height:290px; }
+      .stat-strip { grid-template-columns:1fr 1fr; }
+      .stat:nth-child(2) { border-right:0; }
+      .stat:nth-child(-n+2) { border-bottom:1px solid #aaa; }
+      section { padding:52px 0; }
+      .section-head { display:block; }
+      .section-head p { margin-top:12px; }
+      .amenities-grid { grid-template-columns:1fr 1fr; }
+      .tour-grid { grid-template-columns:1fr; }
+    }
+    @media(max-width:480px) {
+      nav { gap:9px; }
+      nav a { font-size:11px; }
+      .wordmark { font-size:13px; }
+      .wordmark small { font-size:8px; }
+      .hero-copy p { font-size:16px; }
+      .amenities-grid { grid-template-columns:1fr; }
+      .amenity { min-height:unset; }
+      .panel-head { align-items:flex-start; flex-direction:column; }
+      .plan-room-row { grid-template-columns:1fr 1fr; }
+      .plan-room-row .room:last-child { grid-column:1/-1; }
+      .suite-list { overflow-x:auto; }
+      .suite-list table { min-width:500px; }
+      .form-grid { grid-template-columns:1fr; }
+      .full { grid-column:auto; }
+      .footer-inner { flex-direction:column; }
+      .tour .button { width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Summit at Anthem home">SUMMIT AT ANTHEM<small>OFFICE SPACE · HENDERSON, NEVADA</small></a>
+      <nav aria-label="Main navigation">
+        <a href="#availability">Availability</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#location">Location</a>
+      </nav>
+      <button class="button primary small header-tour" data-tour>Schedule a tour</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Room to Grow · 2560 Anthem Village Drive</p>
+          <h1>A better place to build what’s next.</h1>
+          <p>Thoughtfully renovated office suites in Henderson, with flexible layouts, practical amenities, and room for your business to grow.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#availability">Explore available suites <span aria-hidden="true">→</span></a>
+            <button class="button" data-tour>Schedule a tour</button>
+          </div>
+          <p class="hero-note">Leasing details in this wireframe are subject to confirmation. Ask us about current availability.</p>
+        </div>
+        <div class="building-sketch" aria-label="Illustrative building and suite diagram">
+          <div class="tower"></div>
+          <div class="building">
+            <div class="building-label"><span>Summit at Anthem</span><span>Henderson, NV</span></div>
+            <div class="floor"><span>Flexible<br>office suites</span><span>Shared kitchen<br>& break room</span><span>Room to<br>grow</span></div>
+            <div class="floor"><span>Suite 140</span><span>Renovated lobby</span><span>Elevator</span></div>
+            <div class="building-label"><span>Illustrative building sketch</span><span>Not to scale</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap stat-strip" aria-label="Building highlights">
+      <div class="stat"><strong>Recently renovated</strong><span>Lobby, suites & landscaping</span></div>
+      <div class="stat"><strong>24-hour access</strong><span>Controlled building entry</span></div>
+      <div class="stat"><strong>On-site support</strong><span>Dedicated property management</span></div>
+      <div class="stat"><strong>Flexible space</strong><span>Suite plans and sizes to confirm</span></div>
+    </div>
+
+    <section class="availability" id="availability">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Find your fit</p><h2>Space for your next move.</h2></div>
+          <p>Compare available suites and explore their locations. Choose a floor to update the schematic. Floor plans and sizes will be confirmed before publication.</p>
+        </div>
+        <div class="availability-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <strong>Interactive floor plan</strong>
+              <div class="toggle-row" role="group" aria-label="Choose floor">
+                <button class="toggle floor-toggle" data-floor="first" aria-pressed="true">First floor</button>
+                <button class="toggle floor-toggle" data-floor="second" aria-pressed="false">Second floor</button>
+              </div>
+            </div>
+            <div class="plan">
+              <div class="plan-caption"><span id="floor-label">First floor · schematic</span><span>Tap a suite to select</span></div>
+              <div class="plan-map" id="plan-map" aria-label="Schematic floor plan"></div>
+              <div class="detail-box" id="suite-detail" aria-live="polite">
+                <strong>Select a suite</strong>
+                Suite details and team fit will be added after the measured plans are reviewed.
+              </div>
+            </div>
+            <p class="note">Illustrative layout only. Locations, measurements, suite capacities, and boundaries require confirmation against the current LaserTech drawings.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <strong>Available spaces</strong>
+              <div class="toggle-row" role="group" aria-label="Filter available spaces">
+                <button class="toggle filter-toggle" data-filter="all" aria-pressed="true">All suites</button>
+                <button class="toggle filter-toggle" data-filter="first" aria-pressed="false">First floor</button>
+                <button class="toggle filter-toggle" data-filter="second" aria-pressed="false">Second floor</button>
+              </div>
+            </div>
+            <div class="suite-list">
+              <table>
+                <thead><tr><th>Suite</th><th>Floor</th><th>Size</th><th>Team fit</th></tr></thead>
+                <tbody id="suite-rows"></tbody>
+              </table>
+            </div>
+            <p class="note">Suite 140 and 220, 230, and 240 are confirmed as available in current notes. One additional downstairs suite is available; its number is not yet confirmed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="amenities">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Built for the workday</p><h2>Useful by design.</h2></div>
+          <p>Everyday conveniences, renovated shared spaces, and dependable building support.</p>
+        </div>
+        <div class="amenities-grid">
+          <article class="amenity"><span class="symbol" aria-hidden="true">P</span><h3>Ample parking</h3><p>Convenient on-site parking for tenants and visitors.</p></article>
+          <article class="amenity"><span class="symbol" aria-hidden="true">↕</span><h3>Elevator access</h3><p>Building elevator serves the office floors.</p></article>
+          <article class="amenity"><span class="symbol" aria-hidden="true">24</span><h3>Access around the clock</h3><p>Controlled access supports 24-hour tenant entry.</p></article>
+          <article class="amenity"><span class="symbol" aria-hidden="true">Wi</span><h3>Connected workspace</h3><p>Common-area Wi-Fi and dedicated internet access for each suite.</p></article>
+          <article class="amenity"><span class="symbol" aria-hidden="true">⌂</span><h3>Shared kitchen & break room</h3><p>Expansive second-floor gathering space with Henderson views.</p></article>
+          <article class="amenity"><span class="symbol" aria-hidden="true">PM</span><h3>Dedicated management</h3><p>Property management focused on the building and tenant experience.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reno">
+      <div class="wrap reno-grid">
+        <div class="reno-copy">
+          <p class="eyebrow">A full-building refresh</p>
+          <h2>Ready for a fresh start.</h2>
+          <p>The renovation reached from the shared spaces to the individual suites, creating a clean, practical foundation for your business.</p>
+          <ul>
+            <li>Full lobby renovation</li>
+            <li>New suite walls, drywall, and flooring</li>
+            <li>Fully renovated suite kitchens</li>
+            <li>Updated landscaping</li>
+          </ul>
+          <p class="hero-note">Scope wording to be checked against final project records before publication.</p>
+        </div>
+        <div class="reno-sketch" aria-label="Renovation scope illustration">
+          <div>Renovated lobby<br><small>Shared arrival space</small></div>
+          <div>New flooring<br><small>Across new suites</small></div>
+          <div>Suite kitchens<br><small>Fully renovated</small></div>
+          <div>Landscaping<br><small>Updated exterior</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="location" id="location">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Henderson, Nevada</p><h2>Easy to find. Easy to get to.</h2></div>
+          <p>2560 Anthem Village Drive places your team in Henderson, with practical access details to be added as they are verified.</p>
+        </div>
+        <div class="location-grid">
+          <div class="map-card" aria-label="Map placeholder">
+            <div class="map-lines"></div>
+            <div class="map-pin"><strong>SUMMIT AT ANTHEM</strong><small>2560 Anthem Village Drive<br>Henderson, NV</small></div>
+          </div>
+          <div>
+            <p class="eyebrow">Getting around</p>
+            <div class="mobility">
+              <div><strong>—</strong><span>Walk score · verify</span></div>
+              <div><strong>—</strong><span>Drive score · verify</span></div>
+              <div><strong>—</strong><span>Transit score · verify</span></div>
+              <div><strong>—</strong><span>Bike score · verify</span></div>
+            </div>
+            <div class="landmarks">
+              <strong>Nearby places</strong>
+              <p>Restaurant and landmark list with distances and estimated drive times — research pending.</p>
+              <p>Mobility scores and travel estimates will be added after location research.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tour" id="tour">
+      <div class="wrap tour-grid">
+        <div><p class="eyebrow">Come see the space</p><h2>Let’s find room for what’s next.</h2><p>Tell us what your team needs. We’ll coordinate a visit and help you compare the available suites.</p></div>
+        <button class="button" data-tour>Schedule a tour <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><strong>SUMMIT AT ANTHEM · HENDERSON, NEVADA</strong><span>Website wireframe · leasing facts and location research pending verification</span></div></footer>
+
+  <div class="modal" id="tour-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-top"><div><p class="eyebrow">Schedule a tour</p><h3 id="modal-title">Tell us a little about your search.</h3></div><button class="close" id="close-modal" aria-label="Close">×</button></div>
+      <form id="tour-form">
+        <div class="form-grid">
+          <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
+          <div><label for="suite-interest">Suite of interest</label><select id="suite-interest"><option>Not sure yet</option><option>Suite 140</option><option>Suite 220</option><option>Suite 230</option><option>Suite 240</option><option>Additional first-floor suite</option></select></div>
+          <div class="full"><label for="message">What does your team need?</label><textarea id="message" rows="3" placeholder="Approximate team size, timing, or questions"></textarea></div>
+        </div>
+        <div class="form-actions"><button class="button primary" type="submit">Send tour request</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const suites = [
+      { id: "140", floor: "first", floorName: "First", size: "Confirm", fit: "To confirm" },
+      { id: "TBD", floor: "first", floorName: "First", size: "Confirm", fit: "To confirm" },
+      { id: "220", floor: "second", floorName: "Second", size: "Confirm", fit: "To confirm" },
+      { id: "230", floor: "second", floorName: "Second", size: "Confirm", fit: "To confirm" },
+      { id: "240", floor: "second", floorName: "Second", size: "Confirm", fit: "To confirm" }
+    ];
+    let activeFloor = "first";
+    let activeFilter = "all";
+    let selectedSuite = null;
+
+    function renderPlan() {
+      const map = document.getElementById("plan-map");
+      document.getElementById("floor-label").textContent = (activeFloor === "first" ? "First" : "Second") + " floor · schematic";
+      const ids = activeFloor === "first" ? ["140", "TBD"] : ["220", "230", "240"];
+      map.innerHTML = '<div class="plan-room-row">' + ids.map(id => {
+        const suite = suites.find(item => item.id === id);
+        const label = id === "TBD" ? "Additional suite" : "Suite " + id;
+        const selected = selectedSuite === id ? " selected" : "";
+        return '<button class="room' + selected + '" data-suite="' + id + '"><span>' + label + '</span><small>Size & fit to confirm</small></button>';
+      }).join("") + '</div><div class="plan-room-row"><div class="room common"><span>' + (activeFloor === "first" ? "Lobby / shared areas" : "Shared kitchen & break room") + '</span><small>Illustrative only</small></div><div class="room empty"><span>Common area</span><small>Plan detail pending</small></div><div class="room common"><span>Elevator / access</span><small>Illustrative only</small></div></div>';
+      map.querySelectorAll("[data-suite]").forEach(button => button.addEventListener("click", () => selectSuite(button.dataset.suite)));
+    }
+
+    function renderRows() {
+      const rows = document.getElementById("suite-rows");
+      const visible = suites.filter(suite => activeFilter === "all" || suite.floor === activeFilter);
+      rows.innerHTML = visible.map(suite => {
+        const label = suite.id === "TBD" ? "Additional suite" : "Suite " + suite.id;
+        const floor = suite.id === "TBD" ? "First*" : suite.floorName;
+        return '<tr><td><button class="suite-link" data-suite="' + suite.id + '">' + label + '</button></td><td>' + floor + '</td><td>' + suite.size + '</td><td><span class="fit-tag">' + suite.fit + '</span></td></tr>';
+      }).join("");
+      rows.querySelectorAll("[data-suite]").forEach(button => button.addEventListener("click", () => {
+        const id = button.dataset.suite;
+        activeFloor = suites.find(suite => suite.id === id).floor;
+        document.querySelectorAll(".floor-toggle").forEach(item => item.setAttribute("aria-pressed", item.dataset.floor === activeFloor));
+        renderPlan();
+        selectSuite(id);
+      }));
+    }
+
+    function selectSuite(id) {
+      selectedSuite = id;
+      const suite = suites.find(item => item.id === id);
+      const label = id === "TBD" ? "Additional first-floor suite" : "Suite " + id;
+      document.getElementById("suite-detail").innerHTML = "<strong>" + label + "</strong>Rentable area, private offices, reasonable team capacity, availability date, and asking terms are pending confirmation from the current leasing materials.";
+      renderPlan();
+    }
+
+    document.querySelectorAll(".floor-toggle").forEach(button => button.addEventListener("click", () => {
+      activeFloor = button.dataset.floor;
+      selectedSuite = null;
+      document.querySelectorAll(".floor-toggle").forEach(item => item.setAttribute("aria-pressed", item === button));
+      document.getElementById("suite-detail").innerHTML = "<strong>Select a suite</strong>Suite details and team fit will be added after the measured plans are reviewed.";
+      renderPlan();
+    }));
+    document.querySelectorAll(".filter-toggle").forEach(button => button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter;
+      document.querySelectorAll(".filter-toggle").forEach(item => item.setAttribute("aria-pressed", item === button));
+      renderRows();
+    }));
+    renderPlan();
+    renderRows();
+
+    const modal = document.getElementById("tour-modal");
+    const closeModal = () => modal.classList.remove("open");
+    document.querySelectorAll("[data-tour]").forEach(button => button.addEventListener("click", () => modal.classList.add("open")));
+    document.getElementById("close-modal").addEventListener("click", closeModal);
+    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
+    document.getElementById("tour-form").addEventListener("submit", event => {
+      event.preventDefault();
+      closeModal();
+      const toast = document.getElementById("toast");
+      toast.textContent = "Prototype only — tour requests are not sent yet.";
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>
