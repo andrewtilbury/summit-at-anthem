@@ -147,3 +147,25 @@ The map and floor plan should feel related through line weight, block geometry, 
 ### Prototype review criteria
 
 The next visual prototype should make it easy to understand the offer, locate Summit in its surroundings, compare available suites, see how a selected suite relates to the floor plan, and schedule a tour. The map and suite grid should feel like parts of one identity without competing for attention.
+
+
+## Logo exploration: square mosaic and simplified palette
+
+**Owner feedback:** The mosaic mark is appealing. Develop both a horizontal primary lockup and a square mark-only version. Reduce the brand palette to black plus three colors.
+
+### Lockups
+
+- **Primary:** square mosaic mark at left, with the Summit at Anthem wordmark to its right.
+- **Square:** the same mosaic geometry centered in a square field, without the wordmark or tagline. Intended for favicon, mobile navigation, social avatar, and compact applications.
+- Preserve identical tile shapes and color roles between lockups. Check the square version at small sizes and retain clear negative space between modules.
+
+### Four-color palette — draft swatches
+
+| Role | Draft color | Draft hex |
+| --- | --- | --- |
+| Type and structure | Black | `#181A18` |
+| Main field and negative space | Warm limestone | `#E8E2D7` |
+| Growth / secondary modules | Muted sage | `#78816D` |
+| Selected module / action accent | Copper | `#AE6944` |
+
+These values are working approximations from the concept board. Keep to these four colors in the next round; tune the values against real building photography before finalizing the identity.
