@@ -107,3 +107,43 @@ Develop a compact visual identity prototype for the recommended territory: wordm
 - Three concept boards were generated: Suite Grid, Anthem in Reach, and 2026 Renewal. They illustrate art direction only.
 - Any suite number, square-footage figure, map geography, address, or building photography visible in those generated boards is invented placeholder content. Do not use those details on the site or treat the images as depictions of the actual Summit property.
 - Production mockups must use verified suite data, a fact-checked local map, and approved photographs of the actual building. Keep **Schedule a Tour** as the primary conversion action.
+
+
+## Combined visual concept: Room to Grow — Connected Grid
+
+**Direction status:** Owner selected Room to Grow and prefers the Suite Grid and Anthem in Reach explorations. Combine these into one coherent design system for the next prototype.
+
+### Core idea
+
+Use one precise, modular grid language to connect two useful scales:
+
+- **The local grid:** a custom, fact-checked map that shows the building's position in its business-park and neighborhood context.
+- **The suite grid:** an interactive floor plan and suite inventory that show how each office fits a business now and how adjacent or larger options may support future growth.
+
+The map and floor plan should feel related through line weight, block geometry, selected-state colors, labels, and transitions. The map explains where Summit is; the suite grid helps a prospect decide where they fit. This is an information system, not a decorative motif.
+
+### Visual system
+
+- Start with a warm mineral background, ink-charcoal typography, muted desert sage, and a restrained copper accent. Treat these as palette candidates, then tune them against approved building photography and interior finishes.
+- Use an architectural sans-serif for navigation, labels, filters, and suite data; pair it with a distinct but restrained display face for the primary promise.
+- Build the map from simplified blocks, boundaries, and connection lines. Highlight Summit and a small number of verified destinations. Keep every distance, travel time, and route tied to validated source data.
+- Build the suite finder from the real floor plan. A selected suite receives the same highlight color used for Summit on the map. Hover, focus, filter, and selection states must remain clear without relying on color alone.
+- Keep photography prominent but let the real building establish the visual truth. Use the grid as a linking device between map, suite plan, and page sections rather than overlaying it on every image.
+
+### First-page expression
+
+1. **Hero:** “Room to grow, right in Anthem.” Pair the promise and Schedule a Tour CTA with an understated local locator motif. Use approved building photography when available.
+2. **Availability:** A scannable table plus interactive floor plan. Allow filtering by square footage, floor, availability, private-office count, and team fit when those fields are verified. Selecting a suite highlights it in both the plan and the corresponding listing.
+3. **Location:** Expand the locator motif into the custom neighborhood/business-park map, with verified destinations and travel information.
+4. **Building and amenities:** Use photography, concise proof points, and clear labels that distinguish building features, included services, and nearby conveniences.
+
+### Guardrails for the prototype
+
+- Use no invented suite IDs, square footage, availability, rent terms, map geography, or commute figures.
+- Do not draw a generic map and present it as Henderson geography. The concept board may show only abstract placeholder blocks until accurate map data is available.
+- Keep the suite plan and local map legible as tools, with text alternatives for visitors who do not use interactive graphics.
+- Keep **Schedule a Tour** as the primary conversion action. Use suite selection to make the inquiry more specific, not to bury the action.
+
+### Prototype review criteria
+
+The next visual prototype should make it easy to understand the offer, locate Summit in its surroundings, compare available suites, see how a selected suite relates to the floor plan, and schedule a tour. The map and suite grid should feel like parts of one identity without competing for attention.
