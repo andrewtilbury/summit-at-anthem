@@ -148,10 +148,10 @@
     .landmarks { margin-top:14px; padding:15px; border:1px dashed #777; background:#fafafa; }
     .landmarks p { margin:5px 0; color:#555; font-size:12px; }
     .tour { padding:65px 0; color:white; background:#333; }
-    .tour-grid { display:grid; grid-template-columns:1fr auto; gap:25px; align-items:center; }
+    .tour-grid { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; }
     .tour .eyebrow,.tour p { color:#ddd; }
     .tour h2 { max-width:650px; }
-    .tour .button { border-color:white; box-shadow:2px 2px 0 white; }
+    .tour .button { border-color:white; box-shadow:2px 2px 0 white; }\n    .contact-form-card { padding:22px; color:var(--ink); background:#fff; border:2px solid white; border-radius:9px; box-shadow:5px 5px 0 #111; }\n    .contact-form-card h3 { font-size:22px; }\n    .form-disclaimer { margin:10px 0 0; color:#555; font-size:11px; }
     footer { padding:23px 0; background:#fff; border-top:2px solid var(--ink); font-size:12px; }
     .footer-inner { display:flex; justify-content:space-between; gap:18px; }
     .modal { position:fixed; inset:0; z-index:10; display:none; place-items:center; padding:18px; background:rgba(0,0,0,.55); }
@@ -214,7 +214,7 @@
         <a href="#amenities">Amenities</a>
         <a href="#location">Location</a>
       </nav>
-      <button class="button primary small header-tour" data-tour>Schedule a tour</button>
+      <a class="button primary small header-tour" href="#contact">Schedule a tour</a>
     </div>
   </header>
 
@@ -227,7 +227,7 @@
           <p>Thoughtfully renovated office suites in Henderson, with flexible layouts, practical amenities, and room for your business to grow.</p>
           <div class="hero-actions">
             <a class="button primary" href="#availability">Explore available suites <span aria-hidden="true">→</span></a>
-            <button class="button" data-tour>Schedule a tour</button>
+            <a class="button" href="#contact">Schedule a tour</a>
           </div>
           <p class="hero-note">Leasing details in this wireframe are subject to confirmation. Ask us about current availability.</p>
         </div>
@@ -366,31 +366,31 @@
       </div>
     </section>
 
-    <section class="tour" id="tour">
+    <section class="tour" id="contact">
       <div class="wrap tour-grid">
-        <div><p class="eyebrow">Come see the space</p><h2>Let’s find room for what’s next.</h2><p>Tell us what your team needs. We’ll coordinate a visit and help you compare the available suites.</p></div>
-        <button class="button" data-tour>Schedule a tour <span aria-hidden="true">→</span></button>
+        <div><p class="eyebrow">Room to Grow · Summit at Anthem</p><h2>Let’s find room for what’s next.</h2><p>Tell us what your team needs. We’ll help you compare available suites and coordinate a visit.</p></div>
+        <div class="contact-form-card">
+          <p class="eyebrow">Contact leasing</p>
+          <h3>Tell us a little about your search.</h3>
+          <form id="contact-form">
+            <div class="form-grid">
+              <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+              <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+              <div><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
+              <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+              <div><label for="suite-interest">Suite of interest</label><select id="suite-interest" name="suite"><option>Not sure yet</option><option>Suite 140</option><option>Suite 220</option><option>Suite 230</option><option>Suite 240</option><option>Additional first-floor suite</option></select></div>
+              <div class="full"><label for="message">What does your team need?</label><textarea id="message" name="message" rows="3" placeholder="Approximate team size, timing, or questions"></textarea></div>
+            </div>
+            <div class="form-actions"><button class="button primary" type="submit">Send inquiry</button></div>
+            <p class="form-disclaimer">Prototype only — this form does not send inquiries yet.</p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <footer><div class="wrap footer-inner"><strong>SUMMIT AT ANTHEM · HENDERSON, NEVADA</strong><span>Website wireframe · leasing facts and location research pending verification</span></div></footer>
 
-  <div class="modal" id="tour-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <div class="modal-top"><div><p class="eyebrow">Schedule a tour</p><h3 id="modal-title">Tell us a little about your search.</h3></div><button class="close" id="close-modal" aria-label="Close">×</button></div>
-      <form id="tour-form">
-        <div class="form-grid">
-          <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
-          <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-          <div><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
-          <div><label for="suite-interest">Suite of interest</label><select id="suite-interest"><option>Not sure yet</option><option>Suite 140</option><option>Suite 220</option><option>Suite 230</option><option>Suite 240</option><option>Additional first-floor suite</option></select></div>
-          <div class="full"><label for="message">What does your team need?</label><textarea id="message" rows="3" placeholder="Approximate team size, timing, or questions"></textarea></div>
-        </div>
-        <div class="form-actions"><button class="button primary" type="submit">Send tour request</button></div>
-      </form>
-    </div>
-  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -458,17 +458,10 @@
     renderPlan();
     renderRows();
 
-    const modal = document.getElementById("tour-modal");
-    const closeModal = () => modal.classList.remove("open");
-    document.querySelectorAll("[data-tour]").forEach(button => button.addEventListener("click", () => modal.classList.add("open")));
-    document.getElementById("close-modal").addEventListener("click", closeModal);
-    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
-    document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
-    document.getElementById("tour-form").addEventListener("submit", event => {
+    document.getElementById("contact-form").addEventListener("submit", event => {
       event.preventDefault();
-      closeModal();
       const toast = document.getElementById("toast");
-      toast.textContent = "Prototype only — tour requests are not sent yet.";
+      toast.textContent = "Prototype only — inquiry not sent.";
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 3000);
       event.target.reset();
