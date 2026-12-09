@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title desc">
+  <title id="title">Summit at Anthem — Option B grayscale mosaic mark</title>
+  <desc id="desc">Standalone grayscale 3×3 mosaic mark.</desc>  <g aria-label="3×3 mosaic mark">
+    <rect x="0.00000" y="0.00000" width="125.00000" height="125.00000" fill="#E2E2E2"/>
+    <rect x="137.50000" y="0.00000" width="125.00000" height="125.00000" fill="#E2E2E2"/>
+    <rect x="275.00000" y="0.00000" width="125.00000" height="125.00000" fill="#757575"/>
+    <rect x="0.00000" y="137.50000" width="125.00000" height="125.00000" fill="#E2E2E2"/>
+    <rect x="137.50000" y="137.50000" width="125.00000" height="125.00000" fill="#7E7E7E"/>
+    <rect x="275.00000" y="137.50000" width="125.00000" height="262.50000" fill="#757575"/>
+    <rect x="0.00000" y="275.00000" width="125.00000" height="125.00000" fill="#7E7E7E"/>
+    <rect x="137.50000" y="275.00000" width="125.00000" height="125.00000" fill="#7E7E7E"/>
+  </g>
+</svg>
