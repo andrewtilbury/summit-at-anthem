@@ -3,7 +3,7 @@
 **Selected lockup:** Option B, 3×3 mosaic mark  
 **Status:** Selected by the owner on 2026-12-09 for the working brand identity.  
 **Package:** `logo/option-b/`  
-**Animation:** Approved single-tile flip; only the upper-right copper square changes to sage and remains sage.
+**Animation:** Approved subtle reversible loop; only the upper-right copper square flips to sage and back to copper.
 
 This folder contains outlined, scalable SVG lockups and mark-only assets for the primary palette, grayscale, black-on-white, and white-on-black, plus the approved single-tile animation. `logo/option-b/logo-spec.md` is the detailed construction and usage record. `logo/option-b/option-b-five-treatments.png` is the comparison board used to review the five presentations.
 
@@ -18,7 +18,7 @@ This folder contains outlined, scalable SVG lockups and mark-only assets for the
 - `logo/option-b/mark-option-b-black.svg` — transparent black mosaic mark.
 - `logo/option-b/mark-option-b-white.svg` — transparent white mosaic mark.
 - `logo/option-b/option-b-five-treatments.png` — color/grid, color/no-grid, grayscale, black-on-white, and white-on-black comparison board.
-- `logo/option-b/option-b-single-tile-copper-to-sage.gif` — one-shot flip of the upper-right tile from copper to sage; all other logo elements remain static.
+- `logo/option-b/option-b-single-tile-copper-to-sage.gif` — subtle repeating flip of the upper-right tile copper → sage → copper; all other logo elements remain static.
 - `logo/option-b/option-b-single-tile-final-sage.png` — still preview of the final frame.
 - `logo/option-b/logo-spec.md` — precise measurements, colors, alignment, and production notes.
 

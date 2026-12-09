@@ -3,7 +3,7 @@
 **Revision:** Option B / 3×3 mosaic mark  
 **Selected:** 2026-12-09  
 **Use:** Approved working lockup and companion mark assets for the brand style book.  
-**Animation:** Approved one-tile flip, included in this package. Only the upper-right copper square rotates to sage and remains sage; every other mark tile and the wordmark stay fixed.
+**Animation:** Approved subtle, repeating one-tile flip. The upper-right copper square rotates to sage, pauses, then rotates back to copper. Every other mark tile and the wordmark stay fixed.
 
 ## 1. Lockup summary
 
@@ -91,7 +91,7 @@ The grayscale SVGs use luminance conversion values: limestone `#E2E2E2`, sage `#
 | `mark-option-b-black.svg` | Transparent | Black mark-only use |
 | `mark-option-b-white.svg` | Transparent | White mark-only use; place on a dark field |
 | `option-b-five-treatments.png` | Comparison board | Review image; not a production logo |
-| `option-b-single-tile-copper-to-sage.gif` | One-shot motion preview | Upper-right square only; copper to sage; ends and holds in sage |
+| `option-b-single-tile-copper-to-sage.gif` | Subtle repeating motion preview | Upper-right square only; copper → sage, pause, then sage → copper |
 | `option-b-single-tile-final-sage.png` | Static end-state preview | Final animation frame, with all other logo elements unchanged |
 
 ## 8. Use and production notes
@@ -101,7 +101,7 @@ The grayscale SVGs use luminance conversion values: limestone `#E2E2E2`, sage `#
 - Do not add strokes, tile outlines, gradients, shadows, or additional colors.
 - The four lockup SVGs are artwork, not text templates. Use the outlined paths for fabrication and print.
 - Clear-space and minimum-size rules have not been ratified in this Option B refinement. The style book should mark any such numbers as recommendations until reviewed.
-- The approved animation changes only the top-right 125 × 125 copper tile to sage with one vertical-axis flip. The adjoining copper stem below remains copper; the other tiles and wordmark do not move or change color. It runs once, with a 0.9-second flip and a five-second final sage hold. The primary SVG remains the source logo artwork; the animation is a motion treatment.
+- The approved subtle repeating animation changes only the top-right 125 × 125 copper tile to sage with a vertical-axis flip, pauses for 3.6 seconds, then flips back to copper. Each rotation lasts 1.5 seconds, with 3.6-second holds on both colors. The adjoining copper stem below remains copper; the other tiles and wordmark do not move or change color. The primary SVG remains the source logo artwork; the GIF is a motion treatment.
 
 ## 9. Quality-control record
 
@@ -110,5 +110,5 @@ The grayscale SVGs use luminance conversion values: limestone `#E2E2E2`, sage `#
 - Kept the top line’s top edge aligned with the mark’s top at y=0.
 - Exported outlined SVG artwork for each requested production treatment.
 - Compared color with grid, color without grid, grayscale, black-on-white, and white-on-black in the review board.
-- Confirmed the animation isolates the top-right tile, leaves the lower copper stem and all other logo elements unchanged, and ends on the sage state without a loop.
+- Confirmed the animation isolates the top-right tile, leaves the lower copper stem and all other logo elements unchanged, and returns to copper before the loop restarts.
 - This is a geometric and visual check of the delivered assets. No automated Mosaic CLI score is claimed.
