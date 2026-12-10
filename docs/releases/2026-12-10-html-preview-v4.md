@@ -13,3 +13,12 @@ The working baseline is the 15-page private HTML review at Sites source commit `
 ### Resume here
 
 Replace the interim photography and film with January property and drone assets and confirm suite-specific sightlines. Recheck availability and rates with leasing. For the WordPress launch, connect tour inquiries to the restricted Google Sheet and broker notifications, optional marketing consent to Flodesk, and maintenance to the verified management destination. Both forms currently generate test receipts only. Review final disclosures against the live data flows before public launch.
+
+## December 10 — Header, footer and ground-floor review
+
+Current private site source commit: `27bb4b0d8feab5c23655ebdc42c1f474e6fbbf59`. Deployment succeeded. Resume from this revision.
+
+- Header: the expanded header carries the full Summit at Anthem logo. On scroll, it eases over 560 milliseconds into the animated mosaic mark alone. Desktop navigation labels crossfade in place, including Available suites to Availability. Reduced-motion preferences disable the transitions. This supersedes the earlier compact SUMMIT wordmark treatment.
+- Footer: all 15 pages use the full wordmark on an ink background, a prominent Schedule a tour link with a copper arrow, directions, building resources, tenant services, leasing contacts and legal disclosures. Suite-page tour links preserve the selected suite.
+- Floor plans: the approved second-floor artwork is retained. The ground floor uses seven numbered markers and a key for the entry lobby, elevator, shared conference room, restrooms, kitchen, break room and patio. Suite 140 remains selectable. The browser review confirmed the ground-floor key, enlargement control and Suite 140 detail link.
+- Next review: ground-floor wayfinding and header motion. January photography, suite sightline checks and production form connections remain open.
