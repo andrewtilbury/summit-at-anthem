@@ -151,11 +151,12 @@ def insert_locator(page, suite, floor, sans, frame):
     page.draw_polyline(polygon, closePath=True, color=(.47,.26,.17),
                        fill=(.69,.45,.30), fill_opacity=.68, width=.75)
     center = to_page(unit['label'])
-    tag = fitz.Rect(center.x-10.5, center.y-6.2, center.x+10.5, center.y+6.2)
+    label_size = 9
+    label_width = sans.text_length(suite, fontsize=label_size)
+    half_width = label_width / 2 + 3
+    tag = fitz.Rect(center.x-half_width, center.y-6.2, center.x+half_width, center.y+6.2)
     page.draw_rect(tag, color=None, fill=(.31,.18,.12))
-    page.insert_text((center.x-sans.text_length(suite,fontsize=9)/2,center.y+3.1),
-                     suite, fontsize=9, fontname='Neue', render_mode=2, border_width=.25,
-                     color=(1,1,1), fill=(1,1,1))
+    text(page, sans, (center.x-label_width/2, center.y+3.1), suite, label_size, color=(1,1,1))
 
 
 @lru_cache(maxsize=1)
