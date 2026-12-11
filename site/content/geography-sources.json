@@ -1,0 +1,105 @@
+{
+  "asset": "dist/assets/location.svg",
+  "viewport": "760 × 520",
+  "description": "North-up destination map using generalized City of Henderson street, golf course and park vectors. Nine nearby markers use the road-routing endpoints below. Harry Reid International Airport is plotted in the regional inset at its Terminal 1 drop-off. The inset also shows the municipal boundary, the building, and downtown Henderson at City Hall.",
+  "geometry_sources": [
+    "https://maps.cityofhenderson.com/arcgis/rest/services/public/OpenDataTransportation/MapServer/3",
+    "https://maps.cityofhenderson.com/arcgis/rest/services/public/OpenDataRecreation/MapServer/4",
+    "https://maps.cityofhenderson.com/arcgis/rest/services/public/OpenDataRecreation/MapServer/6",
+    "https://maps.cityofhenderson.com/arcgis/rest/services/public/OpenDataAdministrativeBoundaries/MapServer/1"
+  ],
+  "pin": {
+    "lat": 35.98134826216,
+    "lon": -115.098018299368,
+    "source": "Esri World Geocoder, PointAddress match, 2560 Anthem Village Dr, Henderson NV 89052"
+  },
+  "checked": "2026-12-10",
+  "method": "OSRM car routing using OpenStreetMap. Routes start at the building. Modeled times exclude live traffic and gate delays. LAS target is the Terminal 1 passenger drop-off, not the airport coordinate or mailing address. Distances denote road mileage.",
+  "routes": [
+    {
+      "destination": "Anthem Country Club",
+      "miles": 2.1,
+      "minutes": 8.2,
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.098018299368,35.98134826216;-115.08274756143,35.965541627242?overview=false"
+    },
+    {
+      "destination": "DragonRidge Country Club",
+      "miles": 5.9,
+      "minutes": 12.4,
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.098018299368,35.98134826216;-115.044596993851,36.00776701514?overview=false"
+    },
+    {
+      "destination": "I-215 at Eastern Avenue",
+      "miles": 3.6,
+      "minutes": 6.9,
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.098018299368,35.98134826216;-115.118367967717,36.023629180167?overview=false"
+    },
+    {
+      "destination": "Henderson Executive Airport terminal",
+      "miles": 4.8,
+      "minutes": 11.3,
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.098018299368,35.98134826216;-115.137886654184,35.972706603805?overview=false"
+    },
+    {
+      "destination": "Harry Reid International Airport, Terminal 1 departures",
+      "miles": 9.9,
+      "minutes": 18.4,
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.0980183,35.9813483;-115.1498898,36.0853294?overview=false&steps=true"
+    },
+    {
+      "destination": "St. Rose Dominican Siena Campus",
+      "miles": 2.8,
+      "minutes": 6.3,
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.098018299368,35.98134826216;-115.115561203619,36.004327836448?overview=false"
+    },
+    {
+      "destination": "Rebellion Pizza",
+      "miles": 0.1,
+      "minutes": 0.9,
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.098018299368,35.98134826216;-115.097735158679,35.979603610923?overview=false"
+    },
+    {
+      "destination": "Vons",
+      "miles": 0.3,
+      "minutes": 2.1,
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.098018299368,35.98134826216;-115.099975222303,35.978463588272?overview=false"
+    },
+    {
+      "destination": "MacDonald Highlands, Valle Verde entrance approach",
+      "miles": 4.4,
+      "minutes": 8.55,
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.098018299368,35.98134826216;-115.062242995511,36.011657014495?overview=false&steps=true",
+      "destination_source": "https://macdonaldhighlands.com/directions/"
+    },
+    {
+      "destination": "Ascaya, One Ascaya Boulevard visitor address",
+      "miles": 5.0,
+      "minutes": 11.32,
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.098018299368,35.98134826216;-115.06322216944,35.997757723554?overview=false&steps=true",
+      "destination_source": "https://www.ascaya.com/getting-here/"
+    },
+    {
+      "destination": "Green Valley Ranch Resort",
+      "miles": 3.5,
+      "minutes": 8.2,
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.098018299368,35.98134826216;-115.090007043951,36.020561990338?overview=false",
+      "destination_source": "https://greenvalleyranch.com/contact/"
+    },
+    {
+      "destination": "Seven Hills, Sonata Park",
+      "miles": 2.2,
+      "minutes": 6.6,
+      "source": "https://router.project-osrm.org/route/v1/driving/-115.098018299368,35.98134826216;-115.121039447897,35.975635031227?overview=false"
+    }
+  ],
+  "mobile_asset": "dist/assets/location-mobile.svg",
+  "map_checked": "2026-12-11",
+  "regional_reference": {
+    "label": "Downtown Henderson",
+    "anchor": "Henderson City Hall, 240 S Water St",
+    "lat": 36.0299455,
+    "lon": -114.9816893,
+    "source": "https://www.cityofhenderson.com/government/contact-us",
+    "coordinate_source": "https://www.whereorg.com/city-of-henderson-11016136"
+  }
+}

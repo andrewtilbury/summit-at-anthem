@@ -1,0 +1,49 @@
+/* The SVG draws past the neighborhood bounds, so streets fill the frame at
+   its actual aspect ratio. Map lettering and the locator retain their scale. */
+.geo .location-frame {
+  display:block;
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  margin:0;
+}
+.geo .destination-map {
+  width:100%;
+  height:100%;
+  max-height:none;
+  display:block;
+  transform-origin:43% 52%;
+  transition:transform .65s cubic-bezier(.22,.61,.36,1);
+}
+.geo .location-frame:focus-visible {
+  outline:2px solid #885536;
+  outline-offset:3px;
+}
+@media (max-width:820px) {
+  .geo {aspect-ratio:760 / 520}
+}
+@media (max-width:600px) {
+  .geo {aspect-ratio:390 / 414}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .geo .location-frame:is(:hover,:focus-visible) .destination-map {transform:scale(1.015)}
+}
+
+
+/* Select the art direction using the map frame, including narrow columns
+   on wide screens. Streets and terrain live in the shared SVG basemap. */
+.geo {container:destination-frame / size}
+.destination-map .map-view {overflow:visible}
+.destination-map .narrow-art {display:none}
+.destination-map .narrow-view {height:calc(100% - clamp(125px,31cqw,166px))}
+@container destination-frame (max-width:550px) or (max-aspect-ratio:11/10) {
+  .destination-map .wide-art {display:none}
+  .destination-map .narrow-art {display:inline}
+}
+
+.destination-map [data-destination].is-active text {font-weight:600}
+.destination-map [data-destination].is-active .poi {fill:#854729}
+@media (any-hover:hover) and (any-pointer:fine) {
+  .destination-map [data-destination]:hover text {font-weight:600}
+  .destination-map [data-destination]:hover .poi {fill:#854729}
+}

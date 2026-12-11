@@ -1,0 +1,85 @@
+{
+  "floorNorth": 328,
+  "suites": {
+    "140": {
+      "north": 308.1,
+      "locatorNorth": 328,
+      "exposure": "Southwest",
+      "view": "The ground-floor frontage faces the building’s arrival drive and parking area."
+    },
+    "220": {
+      "north": 350.2,
+      "locatorNorth": 328,
+      "exposure": "West",
+      "view": "The outer office windows face the open parcel west of the building."
+    },
+    "230": {
+      "north": 350.2,
+      "locatorNorth": 328,
+      "exposure": "West",
+      "view": "The office frontage faces the open parcel west of the building."
+    },
+    "240": {
+      "north": 350.2,
+      "locatorNorth": 328,
+      "exposure": "North and west",
+      "view": "A corner suite facing the open ground along the north and west sides of the property."
+    },
+    "250": {
+      "north": 328,
+      "locatorNorth": 328,
+      "exposure": "North-northeast",
+      "view": "The exterior frontage faces the desert landscape on the Anthem Parkway side of the building."
+    },
+    "255": {
+      "north": 328,
+      "locatorNorth": 328,
+      "exposure": "North-northeast",
+      "view": "The exterior frontage faces the desert landscape on the Anthem Parkway side of the building."
+    },
+    "260": {
+      "north": 328,
+      "locatorNorth": 328,
+      "exposure": "North-northeast",
+      "view": "The projecting window bay faces the desert landscape on the Anthem Parkway side."
+    },
+    "265": {
+      "north": 328,
+      "locatorNorth": 328,
+      "exposure": "North-northeast",
+      "view": "The projecting window bay faces the desert landscape on the Anthem Parkway side."
+    },
+    "270": {
+      "north": 307.9,
+      "locatorNorth": 328,
+      "exposure": "Northeast",
+      "view": "This side of the second floor faces the desert corridor toward Anthem Parkway."
+    },
+    "275": {
+      "north": 308.0,
+      "locatorNorth": 328,
+      "exposure": "Northeast",
+      "view": "This side of the second floor faces the desert corridor toward Anthem Parkway."
+    },
+    "280": {
+      "north": 308.2,
+      "locatorNorth": 328,
+      "exposure": "Northeast",
+      "view": "Offices along the outer wall face the desert corridor toward Anthem Parkway."
+    }
+  },
+  "verification": "Exposure and site outlook are estimated from the survey and site plan. Confirm the actual sightline from the suite during a tour.",
+  "method": {
+    "coordinateSystem": "Clockwise degrees from the TOP of the displayed image (screen north=0, right=90). The measured value of the native compass shaft is 327.99°, rounded to 328°. The survey linework and full-floor geometry use the same frame.",
+    "planRotation": "Pillow positive rotations are counterclockwise on the displayed suite. North angle for each viewer drawing = (328 - published counterclockwise rotation) mod 360. Locator and whole-floor geometry are translated/cropped/scaled without rotation.",
+    "exposure": "The outward normal of the labeled suite’s exterior facade is rotated into true map axes. Exposures describe the principal exterior side(s). The left wing long facade faces approximately 280° true, its exposed top end approximately 10° true, middle projecting and flush bays approximately 32° true, right wing upper edge approximately 52° true, and Suite 140 lower edge approximately 232° true. Facade-to-nearby-ground relationships were checked on a north-up aerial and the architect’s AS-101. City building footprint OBJECTID 30086287 independently verifies the paired wings and approximately 13°/144° long wall directions.",
+    "limits": "Views are near-field site-side inferences, not on-site sightline verification. Vegetation, construction and room position can affect visibility. The property-level reference to the Strip does not identify a marketed suite."
+  },
+  "sources": {
+    "originalSurvey": [],
+    "gisFootprints": "https://maps.cityofhenderson.com/arcgis/rest/services/public/OpenDataDevelopment/MapServer/11",
+    "aerial": "https://maps.cityofhenderson.com/arcgis/rest/services/public/ArcServerAirPhotos1ft/MapServer",
+    "propertyWorklog": "https://app.notion.com/p/4317c8fcb27c8132aa4fedd2d9813b76",
+    "architecturalReference": "PWC LLC sheet AS-101, Anthem Office TI architectural as-built dated September 4, 2025, north-up photograph, footprint and Anthem Parkway annotation."
+  }
+}

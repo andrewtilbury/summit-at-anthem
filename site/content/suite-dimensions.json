@@ -1,0 +1,274 @@
+{
+  "method": "Suite maximum extents are transcribed from the enlarged survey-derived lease-plan sheets. Room and zone widths and depths were read between the visible wall faces on deskewed drawings calibrated to each sheet’s graphic scale, then rounded to the nearest foot. Open zones are approximate planning bays. Directional location labels such as upper left refer to the displayed plan. Suite extents and room dimensions do not calculate rentable area.",
+  "disclosure": "All dimensions and areas are approximate. Prospective tenants should independently verify dimensions, layout and usable clearances in the field before signing a lease, ordering furnishings or planning improvements. Lease documents govern the premises and rentable area.",
+  "sources": [
+    {
+      "title": "2560 Anthem Village Drive — Suite Floor Plans, High Resolution, enlarged lease-plan sheets",
+      "localFile": "plan-sources/2560 Anthem Village Drive - Suite Floor Plans - High Resolution(1).pdf"
+    }
+  ],
+  "suites": {
+    "140": {
+      "overall": "34 × 31 ft",
+      "rooms": [
+        {
+          "name": "Upper-left private office",
+          "dimensions": "10 × 12 ft"
+        },
+        {
+          "name": "Lower-left private office",
+          "dimensions": "13 × 13 ft"
+        },
+        {
+          "name": "Right private office · widest spans",
+          "dimensions": "20 × 19 ft"
+        },
+        {
+          "name": "Entry passage · main section",
+          "dimensions": "15 × 5 ft"
+        }
+      ],
+      "note": "The right office and entry passage have stepped walls.",
+      "sourcePage": 5,
+      "usableSf": 800,
+      "scaleBarFt": 10,
+      "scaledFootprintSf": 795.5
+    },
+    "220": {
+      "overall": "49 × 27 ft",
+      "rooms": [
+        {
+          "name": "Upper-left private office",
+          "dimensions": "15 × 13 ft"
+        },
+        {
+          "name": "Lower-left private office",
+          "dimensions": "8 × 13 ft"
+        },
+        {
+          "name": "Lower-right private office",
+          "dimensions": "15 × 12 ft"
+        },
+        {
+          "name": "Reception · main bay",
+          "dimensions": "18 × 14 ft"
+        },
+        {
+          "name": "Open work area · main bay",
+          "dimensions": "18 × 13 ft"
+        }
+      ],
+      "note": "Reception and the open work area adjoin. Their dimensions describe the main bays.",
+      "sourcePage": 11,
+      "usableSf": 1214,
+      "scaleBarFt": 10,
+      "scaledFootprintSf": 1208.3
+    },
+    "230": {
+      "overall": "49 × 27 ft",
+      "rooms": [
+        {
+          "name": "Upper-left private office",
+          "dimensions": "10 × 13 ft"
+        },
+        {
+          "name": "Lower-left private office",
+          "dimensions": "15 × 13 ft"
+        },
+        {
+          "name": "Upper-right private office",
+          "dimensions": "21 × 12 ft"
+        },
+        {
+          "name": "Open work area · main bay",
+          "dimensions": "17 × 13 ft"
+        },
+        {
+          "name": "Reception · main bay",
+          "dimensions": "18 × 14 ft"
+        },
+        {
+          "name": "Kitchenette zone",
+          "dimensions": "11 × 9 ft"
+        }
+      ],
+      "note": "The open zones adjoin. Kitchenette dimensions include the counters.",
+      "sourcePage": 12,
+      "usableSf": 1300,
+      "scaleBarFt": 10,
+      "scaledFootprintSf": 1297.1
+    },
+    "240": {
+      "overall": "55 × 26 ft",
+      "rooms": [
+        {
+          "name": "Upper-left private office",
+          "dimensions": "15 × 13 ft"
+        },
+        {
+          "name": "Upper-middle private office",
+          "dimensions": "14 × 13 ft"
+        },
+        {
+          "name": "Lower-left private office",
+          "dimensions": "10 × 12 ft"
+        },
+        {
+          "name": "Conference room",
+          "dimensions": "23 × 13 ft"
+        },
+        {
+          "name": "Reception · main bay",
+          "dimensions": "17 × 12 ft"
+        },
+        {
+          "name": "Kitchenette zone",
+          "dimensions": "7 × 8 ft"
+        }
+      ],
+      "note": "Reception extends beyond the main bay. Kitchenette dimensions include the counters.",
+      "sourcePage": 13,
+      "usableSf": 1404,
+      "scaleBarFt": 10,
+      "scaledFootprintSf": 1396.2
+    },
+    "250": {
+      "overall": "28 × 19 ft",
+      "rooms": [
+        {
+          "name": "Open office · widest spans",
+          "dimensions": "18 × 19 ft"
+        },
+        {
+          "name": "Storage · widest spans",
+          "dimensions": "7 × 11 ft"
+        }
+      ],
+      "note": "The angled exterior wall narrows both the office and the storage room.",
+      "sourcePage": 14,
+      "usableSf": 364,
+      "scaleBarFt": 10,
+      "scaledFootprintSf": 361.7
+    },
+    "255": {
+      "overall": "24 × 14 ft",
+      "rooms": [
+        {
+          "name": "Open office",
+          "dimensions": "14 × 17 ft"
+        },
+        {
+          "name": "Storage · widest spans",
+          "dimensions": "9 × 6 ft"
+        }
+      ],
+      "note": "The storage room tapers along the exterior wall.",
+      "sourcePage": 15,
+      "usableSf": 308,
+      "scaleBarFt": 10,
+      "scaledFootprintSf": 305.5
+    },
+    "260": {
+      "overall": "28 × 15 ft",
+      "rooms": [
+        {
+          "name": "Open office · main bay",
+          "dimensions": "14 × 21 ft"
+        },
+        {
+          "name": "Storage",
+          "dimensions": "6 × 6 ft"
+        }
+      ],
+      "note": "The open office dimensions cover the main bay. The entrance extends alongside storage.",
+      "sourcePage": 16,
+      "usableSf": 384,
+      "scaleBarFt": 10,
+      "scaledFootprintSf": 377.6
+    },
+    "265": {
+      "overall": "28 × 15 ft",
+      "rooms": [
+        {
+          "name": "Open office · main bay",
+          "dimensions": "14 × 21 ft"
+        },
+        {
+          "name": "Storage",
+          "dimensions": "6 × 6 ft"
+        }
+      ],
+      "note": "The open office dimensions cover the main bay. The entrance extends alongside storage.",
+      "sourcePage": 17,
+      "usableSf": 388,
+      "scaleBarFt": 10,
+      "scaledFootprintSf": 381.0
+    },
+    "270": {
+      "overall": "21 × 15 ft",
+      "rooms": [
+        {
+          "name": "Open office · upper bay",
+          "dimensions": "15 × 8 ft"
+        },
+        {
+          "name": "Open office · entry bay",
+          "dimensions": "11 × 13 ft"
+        }
+      ],
+      "note": "Two adjoining bays form one open office. The entry corner has a small projection.",
+      "sourcePage": 18,
+      "usableSf": 272,
+      "scaleBarFt": 5,
+      "scaledFootprintSf": 269.2
+    },
+    "275": {
+      "overall": "21 × 15 ft",
+      "rooms": [
+        {
+          "name": "Open office · upper bay",
+          "dimensions": "10 × 9 ft"
+        },
+        {
+          "name": "Open office · center bay",
+          "dimensions": "14 × 5 ft"
+        },
+        {
+          "name": "Open office · entry bay",
+          "dimensions": "11 × 7 ft"
+        }
+      ],
+      "note": "Three adjoining bays form one open office.",
+      "sourcePage": 19,
+      "usableSf": 259,
+      "scaleBarFt": 5,
+      "scaledFootprintSf": 256.4
+    },
+    "280": {
+      "overall": "32 × 24 ft",
+      "rooms": [
+        {
+          "name": "Upper-left private office",
+          "dimensions": "8 × 14 ft"
+        },
+        {
+          "name": "Upper-right private office",
+          "dimensions": "12 × 18 ft"
+        },
+        {
+          "name": "Lower-right private office",
+          "dimensions": "12 × 12 ft"
+        },
+        {
+          "name": "Reception",
+          "dimensions": "11 × 17 ft"
+        }
+      ],
+      "note": "Office locations refer to the suite drawing as displayed.",
+      "sourcePage": 20,
+      "usableSf": 687,
+      "scaleBarFt": 10,
+      "scaledFootprintSf": 683.3
+    }
+  }
+}

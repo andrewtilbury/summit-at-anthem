@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 176 800 286" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>Summit at Anthem front elevation</title>
+  <desc>Line drawing traced from the main entrance photograph in the leasing gallery.</desc>
+  <defs>
+    <linearGradient id="sage" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="0">
+      <stop stop-color="#94a18d" stop-opacity="0"/>
+      <stop offset=".19" stop-color="#94a18d" stop-opacity=".38"/>
+      <stop offset=".49" stop-color="#a4ad98" stop-opacity=".65"/>
+      <stop offset=".66" stop-color="#9aa68e" stop-opacity=".53"/>
+      <stop offset="1" stop-color="#94a18d" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#sage)">
+    <g stroke-width="2.5">
+      <path d="M0 199 286 236 284 247 0 211 M284 236 310 232 M286 193 544 188 528 228 520 230 M286 193 310 228 310 207 521 203 521 309 307 309 310 228 M521 231 545 230 800 194 M545 230 551 249 800 209"/>
+      <path d="M0 313 265 332 265 367 M568 333 800 318 M0 320 264 340 M569 340 800 325 M267 251 265 328 M568 248 568 332"/>
+      <path d="M294 446 305 313 345 313 342 446 M484 313 526 312 534 449 M347 313 482 313 M350 321 477 320 479 446 349 444Z"/>
+      <path d="M334 285 Q409 238 494 283 L491 291 Q409 248 331 295Z M350 280 350 305 478 305 478 279"/>
+    </g>
+    <g stroke-width="1.5">
+      <path d="M365 277 365 305 M386 271 386 305 M403 268 403 305 M422 268 422 305 M441 269 441 305 M458 273 458 305"/>
+      <path d="M349 342 477 341 M349 360 477 360 M349 380 478 380 M368 321 367 444 M390 321 390 444 M413 321 413 380 M436 321 436 445 M459 321 460 445 M392 444 392 385 433 385 434 445 M411 386 411 445"/>
+      <path d="M80 254 140 260 138 293 80 288Z M148 262 203 266 201 299 146 294Z M652 260 693 255 696 293 654 296Z M702 254 747 249 750 289 705 292Z M758 249 800 244 M759 249 762 288 800 284"/>
+      <path d="M73 357 133 359 129 415 69 414Z M660 367 757 364 761 425 663 426Z M709 366 712 424 M662 389 758 386 M270 282 307 281 307 311 270 312Z M522 280 565 279 566 310 522 311Z"/>
+      <path d="M0 457 293 446 349 445 M478 446 534 449 800 461"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="729" viewBox="333 3 396 729" role="img" aria-labelledby="title">
+<title id="title">Suite 260 measured floor plan</title>
+<g fill="none" stroke-linecap="butt" stroke-linejoin="miter">
+<path stroke="#303931" stroke-width="4.2" d="M356 713V44H709V567H633V626 M633 697V703H403L365 713H356 M356 569H365 M442 569H512V703"/>
+<path stroke="#59645b" stroke-width="2" d="M494 44L505 23H550V44 M566 44V23H616V44 M632 44V23H677L687 44"/>
+<path class="door-sweeps" stroke="#617065" stroke-width="2.4" d="M442 569A77 77 0 0 0 365.00 492.00 M633 626A71 71 0 0 0 562.00 697.00"/>
+<path class="door-leaves" stroke="#303931" stroke-width="3.1" d="M365 569L365.00 492.00 M633 697L562.00 697.00"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+<text x="533" y="279" font-size="20" fill="#303931">Open office</text>
+<text x="533" y="301" font-size="17" fill="#535c52">14 × 21 ft</text>
+<text x="432" y="635" font-size="20" fill="#303931">Storage</text>
+<text x="432" y="657" font-size="17" fill="#535c52">6 × 6 ft</text>
+</g>
+</svg>

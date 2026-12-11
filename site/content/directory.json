@@ -1,0 +1,12 @@
+{
+  "verified": "2026-12-10",
+  "tenants": [
+    {"name":"Always Best Care of Henderson","suite":"110","floor":1,"website":"https://alwaysbestcare.com/henderson/","source":"Management roll and operator's Henderson location page"},
+    {"name":"The Wine Institute of Las Vegas","suite":"120","floor":1,"website":"https://www.winevegas.com/","source":"Owner records and operator's visitor address"},
+    {"name":"Resolute Wealth Advisors","suite":"150","floor":1,"website":"","source":"Management roll and adviser site https://resolute-wealth-advisory.odoo.com/lifestyle"},
+    {"name":"Global Industrial","suite":"160","floor":1,"website":"","source":"Management roll and public visitor entrance listed at https://www.iabhp.com/events/global-industrial-henderson-nv-hf26/"},
+    {"name":"Adkisson Pitet LLP","suite":"170","floor":1,"website":"https://apjuris.com/pages/contact-us","source":"Current property record, December renewal and firm's published contact page"},
+    {"name":"Anthem Country Club Community Association","suite":"200","floor":2,"website":"https://www.anthemhoa.org/management-company/","source":"Management roll and association's management office address"},
+    {"name":"Sarah Lee Jewelry","suite":"210","floor":2,"website":"","source":"Current property management records and suite-specific relocation documentation"}
+  ]
+}

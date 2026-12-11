@@ -1,0 +1,90 @@
+[
+  {
+    "suite": "140",
+    "rotation_degrees": 19.9,
+    "measured_wall_axis": "vertical",
+    "measured_deviation_degrees": 0.046,
+    "measured_span_px": 799,
+    "locator_core_rotation_degrees": 0
+  },
+  {
+    "suite": "220",
+    "rotation_degrees": -22.225,
+    "measured_wall_axis": "horizontal",
+    "measured_deviation_degrees": 0.0,
+    "measured_span_px": 1063,
+    "locator_core_rotation_degrees": 0
+  },
+  {
+    "suite": "230",
+    "rotation_degrees": -22.205,
+    "measured_wall_axis": "horizontal",
+    "measured_deviation_degrees": 0.0,
+    "measured_span_px": 1195,
+    "locator_core_rotation_degrees": 0
+  },
+  {
+    "suite": "240",
+    "rotation_degrees": -22.205,
+    "measured_wall_axis": "horizontal",
+    "measured_deviation_degrees": 0.0,
+    "measured_span_px": 1067,
+    "locator_core_rotation_degrees": 0
+  },
+  {
+    "suite": "250",
+    "rotation_degrees": 0,
+    "measured_wall_axis": "vertical",
+    "measured_deviation_degrees": 0.0,
+    "measured_span_px": 748,
+    "locator_core_rotation_degrees": 0
+  },
+  {
+    "suite": "255",
+    "rotation_degrees": 0,
+    "measured_wall_axis": "vertical",
+    "measured_deviation_degrees": 0.0,
+    "measured_span_px": 737,
+    "locator_core_rotation_degrees": 0
+  },
+  {
+    "suite": "260",
+    "rotation_degrees": 0,
+    "measured_wall_axis": "vertical",
+    "measured_deviation_degrees": 0.0,
+    "measured_span_px": 638,
+    "locator_core_rotation_degrees": 0
+  },
+  {
+    "suite": "265",
+    "rotation_degrees": 0,
+    "measured_wall_axis": "vertical",
+    "measured_deviation_degrees": 0.0,
+    "measured_span_px": 620,
+    "locator_core_rotation_degrees": 0
+  },
+  {
+    "suite": "270",
+    "rotation_degrees": 20.06,
+    "measured_wall_axis": "vertical",
+    "measured_deviation_degrees": 0.0,
+    "measured_span_px": 766,
+    "locator_core_rotation_degrees": 0
+  },
+  {
+    "suite": "275",
+    "rotation_degrees": 20.04,
+    "measured_wall_axis": "vertical",
+    "measured_deviation_degrees": 0.0,
+    "measured_span_px": 542,
+    "locator_core_rotation_degrees": 0
+  },
+  {
+    "suite": "280",
+    "rotation_degrees": 19.75,
+    "measured_wall_axis": "vertical",
+    "measured_deviation_degrees": 0.035,
+    "measured_span_px": 783,
+    "locator_core_rotation_degrees": 0
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "scope": "Shared building amenities",
+  "areas": [
+    {
+      "name": "Shared conference room",
+      "floor": "Ground floor",
+      "dimensions": "22 × 17 ft",
+      "note": "Suite 100 has an irregular footprint."
+    },
+    {
+      "name": "Main entry lobby",
+      "floor": "Ground floor",
+      "dimensions": "30 × 16 ft",
+      "note": "Main lobby only. Connecting corridors are excluded."
+    },
+    {
+      "name": "Shared kitchen and break room",
+      "floor": "Second floor",
+      "dimensions": "30 × 20 ft",
+      "note": "The room narrows along the angled cabinet wall."
+    }
+  ],
+  "measurementNote": "Approximate maximum plan spans, rounded to the nearest foot. Shared building amenities are outside the suite. Prospective tenants should verify dimensions and usable clearances on site before relying on them for space planning."
+}

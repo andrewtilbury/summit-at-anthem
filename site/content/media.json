@@ -1,0 +1,181 @@
+{
+  "hero": {
+    "file": "facade.webp",
+    "alt": "The warm stone corner and two-story facade of Summit at Anthem, framed by mature trees",
+    "position": "48% 44%",
+    "source": "Owner's LaserTech property photographs",
+    "replace": "January 2027 exterior arrival",
+    "rights_context": "Owner directed use of existing photo assets for the review site",
+    "exif_timestamp_as_recorded": "2025:11:07 15:08:50",
+    "preview_dimensions": [
+      1900,
+      1425
+    ],
+    "status": "Interim authentic property photograph. Replace with January 2027 commissioned photography.",
+    "film": {
+      "source": "Owner-supplied LaserTech photographs of the Summit facade and landscaped seating courtyard, November 7, 2025.",
+      "sources": [
+        {
+          "filename": "08.jpg",
+          "description": "Corner elevation framed by mature landscaping, warm stone pier and upper roofline.",
+          "captured": "2025:11:07 15:08:50",
+          "source": "Owner-provided A2560 LaserTech measurement package, Pics folder",
+          "rights": "Owner directed use of existing photo assets for the review site"
+        },
+        {
+          "filename": "12.jpg",
+          "description": "Courtyard seating under trees, framed by the two-story building.",
+          "captured": "2025:11:07 15:09:55",
+          "source": "Owner-provided A2560 LaserTech measurement package, Pics folder",
+          "rights": "Owner directed use of existing photo assets for the review site"
+        }
+      ],
+      "durationSeconds": 18,
+      "frameRate": 24,
+      "videoCodec": "H.264, yuv420p, BT.709, fast start; silent",
+      "desktop": "summit-exterior.mp4",
+      "desktopPixels": [
+        1600,
+        900
+      ],
+      "poster": "summit-exterior-poster.webp",
+      "phone": "summit-exterior-phone.mp4",
+      "phonePixels": [
+        720,
+        960
+      ],
+      "phonePoster": "summit-exterior-phone-poster.webp",
+      "posterMethod": "Derived from each final, decoded first video frame.",
+      "replacement": "January 2027 commissioned drone footage, with the renovated shared interiors recorded on the same shoot."
+    },
+    "caption": "The stone façade"
+  },
+  "walk": {
+    "file": "garden-walk.webp",
+    "alt": "A shaded walkway beside the building’s stone and glass exterior",
+    "position": "50% 52%",
+    "source": "Owner's LaserTech property photographs",
+    "replace": "January 2027 lobby and conference room",
+    "rights_context": "Owner directed use of existing photo assets for the review site",
+    "exif_timestamp_as_recorded": "2026:04:22 13:23:01",
+    "preview_dimensions": [
+      1300,
+      975
+    ],
+    "status": "Interim authentic property photograph. Replace with January 2027 commissioned photography.",
+    "caption": "Garden walkway"
+  },
+  "courtyard": {
+    "file": "courtyard.webp",
+    "alt": "Trees and a sheltered seating area against the stone and glass facade",
+    "position": "50% 55%",
+    "source": "Owner's LaserTech property photographs",
+    "replace": "January 2027 shared space",
+    "rights_context": "Owner directed use of existing photo assets for the review site",
+    "exif_timestamp_as_recorded": "2025:11:07 15:09:55",
+    "preview_dimensions": [
+      1250,
+      938
+    ],
+    "status": "Interim authentic property photograph. Replace with January 2027 commissioned photography.",
+    "caption": "The courtyard"
+  },
+  "detail": {
+    "file": "stone-and-glass.webp",
+    "alt": "Stonework and reflective windows along the building’s side elevation",
+    "position": "54% 50%",
+    "source": "Owner's LaserTech property photographs",
+    "replace": "January 2027 facade detail",
+    "rights_context": "Owner directed use of existing photo assets for the review site",
+    "exif_timestamp_as_recorded": "2025:11:07 15:10:35",
+    "preview_dimensions": [
+      1300,
+      975
+    ],
+    "status": "Interim authentic property photograph. Replace with January 2027 commissioned photography.",
+    "caption": "Stone and glass"
+  },
+  "entry": {
+    "file": "main-entry.webp",
+    "caption": "Main entrance",
+    "alt": "The arched glass entrance between twin stone piers",
+    "position": "50% 53%",
+    "preview_dimensions": [
+      800,
+      600
+    ],
+    "source": "Commercial Executives, August 2026 Summit at Anthem marketing package. Capture date unconfirmed.",
+    "source_url": "https://img-resized-cache.catylist.com/o/OG/media/user_uploads/6a7bea172062687457f76d8e_2560_anthem_village_marketing_pkg.pdf",
+    "replace": "January 2027 commissioned photography"
+  },
+  "kitchen": {
+    "file": "kitchen.webp",
+    "caption": "Shared kitchen",
+    "alt": "Sunlit kitchen with a curved wood ceiling, white cabinetry and wraparound windows",
+    "position": "50% 50%",
+    "preview_dimensions": [
+      640,
+      480
+    ],
+    "source": "Commercial Executives, August 2026 Summit at Anthem marketing package. Capture date unconfirmed.",
+    "source_url": "https://img-resized-cache.catylist.com/o/OG/media/user_uploads/6a7bea172062687457f76d8e_2560_anthem_village_marketing_pkg.pdf",
+    "replace": "January 2027 commissioned photography"
+  },
+  "lobby": {
+    "file": "elevator-lobby.webp",
+    "caption": "Elevator lobby",
+    "alt": "Wood-paneled elevator wall beside the lobby entrance",
+    "position": "54% 55%",
+    "preview_dimensions": [
+      300,
+      400
+    ],
+    "source": "Commercial Executives, August 2026 Summit at Anthem marketing package. Capture date unconfirmed.",
+    "source_url": "https://img-resized-cache.catylist.com/o/OG/media/user_uploads/6a7bea172062687457f76d8e_2560_anthem_village_marketing_pkg.pdf",
+    "replace": "January 2027 commissioned photography"
+  },
+  "hall": {
+    "file": "suite-corridor.webp",
+    "caption": "Suite corridor",
+    "alt": "Light wood flooring and glazed office windows along a suite corridor",
+    "position": "50% 54%",
+    "preview_dimensions": [
+      600,
+      800
+    ],
+    "source": "Commercial Executives, August 2026 Summit at Anthem marketing package. Capture date unconfirmed.",
+    "source_url": "https://img-resized-cache.catylist.com/o/OG/media/user_uploads/6a7bea172062687457f76d8e_2560_anthem_village_marketing_pkg.pdf",
+    "replace": "January 2027 commissioned photography"
+  },
+  "gallery": {
+    "homepage": [
+      "courtyardEntry",
+      "kitchen",
+      "entry",
+      "courtyard"
+    ],
+    "sequence": [
+      "hero",
+      "kitchen",
+      "courtyard",
+      "lobby",
+      "hall",
+      "entry",
+      "detail",
+      "courtyardEntry",
+      "walk"
+    ]
+  },
+  "courtyardEntry": {
+    "file": "courtyard-entry.webp",
+    "caption": "Courtyard entrance",
+    "alt": "Glass courtyard entrance framed by stone and mature trees",
+    "position": "50% 50%",
+    "preview_dimensions": [
+      1600,
+      1200
+    ],
+    "source": "Owner’s April 2026 property photographs, 29.JPG",
+    "replace": "January 2027 commissioned photography"
+  }
+}

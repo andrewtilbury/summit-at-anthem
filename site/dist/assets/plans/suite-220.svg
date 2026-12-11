@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1057" height="598" viewBox="3 69 1057 598" role="img" aria-labelledby="title">
+<title id="title">Suite 220 measured floor plan</title>
+<g fill="none" stroke-linecap="butt" stroke-linejoin="miter">
+<path stroke="#303931" stroke-width="4.2" d="M984 138V89H24V646H925V459 M984 205V247 M984 207L993 216H1042V391H984V312 M984 391H925V395 M24 368H270 M334 368H350V89 M201 646V444 M201 380V368 M596 89V285 M596 646V395H861"/>
+<path stroke="#59645b" stroke-width="2" d="M535 89V135H355 M442 98H490V125H442Z M536 135V161H590V104H536 M574 89V103 M24 546H20V646H27 M27 364H198V373H27"/>
+<path class="door-sweeps" stroke="#617065" stroke-width="2.4" d="M270 368A64 64 0 0 1 334.00 304.00 M201 444A64 64 0 0 1 137.00 380.00 M984 205A67 67 0 0 1 917.00 138.00 M984 312A65 65 0 0 1 919.00 247.00 M861 395A64 64 0 0 1 925.00 331.00 M861 395A64 64 0 0 0 925.00 459.00"/>
+<path class="door-leaves" stroke="#303931" stroke-width="3.1" d="M334 368L334.00 304.00 M201 380L137.00 380.00 M984 138L917.00 138.00 M984 247L919.00 247.00 M925 395L925.00 331.00 M925 395L925.00 459.00"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+<text x="187" y="211" font-size="20" fill="#303931">Office</text>
+<text x="187" y="233" font-size="17" fill="#535c52">15 × 13 ft</text>
+<text x="112" y="530" font-size="20" fill="#303931">Office</text>
+<text x="112" y="552" font-size="17" fill="#535c52">8 × 13 ft</text>
+<text x="739" y="514" font-size="20" fill="#303931">Office</text>
+<text x="739" y="536" font-size="17" fill="#535c52">15 × 12 ft</text>
+<text x="766" y="240" font-size="20" fill="#303931">Reception</text>
+<text x="766" y="262" font-size="17" fill="#535c52">18 × 14 ft</text>
+<text x="398" y="492" font-size="20" fill="#303931">Work area</text>
+<text x="398" y="514" font-size="17" fill="#535c52">18 × 13 ft</text>
+</g>
+</svg>
