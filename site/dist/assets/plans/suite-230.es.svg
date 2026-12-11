@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1055" height="605" viewBox="4 65 1055 605" role="img" aria-labelledby="title">
+<title id="title">Plano acotado de la oficina 230</title>
+<g fill="none" stroke-linecap="butt" stroke-linejoin="miter">
+<path stroke="#303931" stroke-width="4.2" d="M984 535V521H1041V84H26V645H984V601 M235 84V296 M26 371H276 M346 371H353V645 M597 84V350H919 M983 350H1041 M987 350V449H983 M983 515V521H984 M596 645V459"/>
+<path stroke="#59645b" stroke-width="2" d="M572 84V101H621V84 M28 252H44Q70 293 28 339 M36 280L107 308 M357 585V640H410V585 M415 645V598H593 M462 607H509V632H462Z M27 410H23V637H27 M602 645V652H980V645"/>
+<path class="door-sweeps" stroke="#617065" stroke-width="2.4" d="M235 296A71 71 0 0 0 164.00 367.00 M235 296A71 71 0 0 1 306.00 367.00 M919 350A64 64 0 0 1 983.00 286.00 M919 350A64 64 0 0 0 983.00 414.00 M983 449A66 66 0 0 0 917.00 515.00 M984 535A66 66 0 0 0 918.00 601.00"/>
+<path class="door-leaves" stroke="#303931" stroke-width="3.1" d="M235 367L164.00 367.00 M235 367L306.00 367.00 M983 350L983.00 286.00 M983 350L983.00 414.00 M983 515L917.00 515.00 M984 601L918.00 601.00"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+<text x="130" y="186" font-size="20" fill="#303931">Despacho</text>
+<text x="130" y="208" font-size="17" fill="#535c52">10 × 13 pies</text>
+<text x="185" y="493" font-size="20" fill="#303931">Despacho</text>
+<text x="185" y="515" font-size="17" fill="#535c52">15 × 13 pies</text>
+<text x="814" y="205" font-size="20" fill="#303931">Despacho</text>
+<text x="814" y="227" font-size="17" fill="#535c52">21 × 12 pies</text>
+<text x="427" y="227" font-size="20" fill="#303931">Zona de trabajo</text>
+<text x="427" y="249" font-size="17" fill="#535c52">17 × 13 pies</text>
+<text x="765" y="490" font-size="20" fill="#303931">Recepción</text>
+<text x="765" y="512" font-size="17" fill="#535c52">18 × 14 pies</text>
+<text x="468" y="513" font-size="20" fill="#303931">Cocineta</text>
+<text x="468" y="535" font-size="17" fill="#535c52">11 × 9 pies</text>
+<text x="142" y="312" font-size="14" fill="#535c52">Ducto</text>
+</g>
+</svg>

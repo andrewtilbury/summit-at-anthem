@@ -2,6 +2,32 @@
   'use strict';
   document.documentElement.classList.add('js');
 
+  const es = document.documentElement.lang === 'es';
+  const languageLink = document.querySelector('.lang-switch');
+  function syncLanguageLink() {
+    const counterpart = new URL(languageLink.href);
+    counterpart.search = location.search;
+    counterpart.hash = location.hash;
+    languageLink.href = counterpart.href;
+  }
+  syncLanguageLink();
+  languageLink.addEventListener('click', syncLanguageLink);
+  window.addEventListener('hashchange', syncLanguageLink);
+  window.addEventListener('popstate', syncLanguageLink);
+
+  const tourContext = document.querySelector('.tour-suite-context');
+  function syncTourSuite() {
+    if (!tourContext) return '';
+    const requested = new URLSearchParams(location.search).get('suite');
+    const suite = requested && document.getElementById('detail-' + requested) ? requested : '';
+    tourContext.hidden = !suite;
+    tourContext.textContent = suite ? (es ? 'Visita a la oficina ' : 'Touring Suite ') + suite : '';
+    return suite;
+  }
+  syncTourSuite();
+  window.addEventListener('popstate', syncTourSuite);
+  window.addEventListener('pageshow', syncTourSuite);
+
   const hoverStyle = new URLSearchParams(location.search).get('hover');
   if (['copper', 'slide', 'rise'].includes(hoverStyle)) {
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -16,13 +42,13 @@
   const header = document.getElementById('site-header');
   const menu = header.querySelector('.head-toggle');
   const nav = document.getElementById('mobile-nav');
-  const narrow = window.matchMedia('(max-width: 820px)');
+  const narrow = window.matchMedia('(max-width: 950px)');
 
   function closeMenu(restoreFocus = false) {
     nav.hidden = true;
     document.body.classList.remove('menu-open');
     menu.setAttribute('aria-expanded', 'false');
-    menu.setAttribute('aria-label', 'Open menu');
+    menu.setAttribute('aria-label', (es ? 'Abrir menú' : 'Open menu'));
     if (restoreFocus) menu.focus();
   }
 
@@ -31,7 +57,7 @@
     nav.hidden = false;
     document.body.classList.add('menu-open');
     menu.setAttribute('aria-expanded', 'true');
-    menu.setAttribute('aria-label', 'Close menu');
+    menu.setAttribute('aria-label', (es ? 'Cerrar menú' : 'Close menu'));
     nav.querySelector('a').focus();
   });
   header.addEventListener('click', event => {
@@ -155,7 +181,7 @@
     let request = 0;
     function actionLabel(playing) {
       control.classList.toggle('playing', playing);
-      control.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+      control.setAttribute('aria-label', playing ? (es ? 'Pausar video' : 'Pause video') : (es ? 'Reproducir video' : 'Play video'));
     }
     function updatePlayback() {
       const version = ++request;
@@ -201,12 +227,12 @@
       let total = 0;
       for (const row of rows) {
         const cells = [...row.cells].map(cell => cell.textContent);
-        const searchable = normalize(cells[0] + ' suite ' + cells[2] + ' ' + cells[1] + ' floor');
+        const searchable = normalize(cells[0] + ' oficina suite ' + cells[2] + ' ' + cells[1] + ' floor');
         const matches = (floor.value === 'all' || row.dataset.floor === floor.value) && words.every(word => searchable.includes(word));
         row.hidden = !matches;
         if (matches) total++;
       }
-      directory.querySelector('.directory-count').textContent = total + (total === 1 ? ' business' : ' businesses');
+      directory.querySelector('.directory-count').textContent = total + (es ? (total === 1 ? ' empresa' : ' empresas') : (total === 1 ? ' business' : ' businesses'));
       directory.querySelector('.directory-empty').hidden = total > 0;
     }
     query.addEventListener('input', filterDirectory);
@@ -309,7 +335,7 @@
           const bounds = drawer.getBoundingClientRect();
           if (event.clientX < bounds.left || event.clientX > bounds.right) dismissSuite();
         }
-        const tourLink = event.target.closest('a[href="#tour"]');
+        const tourLink = event.target.closest('.leasing-actions a[href$="#tour"]');
         if (!tourLink || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         const url = new URL(location.href);
@@ -317,6 +343,7 @@
         url.searchParams.set('suite',drawer.dataset.suite);
         url.hash = 'tour';
         history.replaceState(null, '', url);
+        syncTourSuite();
         hideSuite().then(() => {
           const section = document.getElementById('tour');
           const title = section.querySelector('h2');
@@ -348,8 +375,10 @@
           marker.classList.remove('current');
         }
       }
-      heading.textContent = active.firstChild.textContent.trim() + ' suites';
-      count.textContent = matches + (matches === 1 ? ' suite' : ' suites') + (fit.value === 'all' ? ' available' : ' matching this team size');
+      heading.textContent = es ? 'Oficinas de la ' + active.firstChild.textContent.trim().toLowerCase() : active.firstChild.textContent.trim() + ' suites';
+      count.textContent = es
+        ? matches + (matches === 1 ? ' oficina' : ' oficinas') + (fit.value === 'all' ? (matches === 1 ? ' disponible' : ' disponibles') : ' para este tamaño de equipo')
+        : matches + (matches === 1 ? ' suite' : ' suites') + (fit.value === 'all' ? ' available' : ' matching this team size');
       inventory.querySelector('.empty').hidden = matches !== 0;
       for (const link of suiteLinks) {
         const url = new URL(link.getAttribute('href'), location.href);
@@ -376,6 +405,7 @@
       else url.searchParams.set('fit', fit.value);
       url.hash = 'availability';
       history.replaceState(history.state, '', url);
+      syncTourSuite();
       render();
     }
     for (const link of floorChoices) {
@@ -411,8 +441,8 @@
         const enlarged = surface.classList.toggle('is-zoomed');
         const name = surface.closest('.floor-view').getAttribute('aria-label').toLowerCase();
         zoom.setAttribute('aria-pressed', enlarged);
-        zoom.setAttribute('aria-label', (enlarged ? 'Fit ' : 'Enlarge ') + name);
-        zoom.textContent = enlarged ? 'Fit plan' : 'Enlarge plan';
+        zoom.setAttribute('aria-label', (es ? (enlarged ? 'Ajustar ' : 'Ampliar ') : (enlarged ? 'Fit ' : 'Enlarge ')) + name);
+        zoom.textContent = enlarged ? (es ? 'Ajustar plano' : 'Fit plan') : (es ? 'Ampliar plano' : 'Enlarge plan');
         surface.scrollLeft = enlarged ? (surface.scrollWidth - surface.clientWidth)/2 : 0;
         surface.scrollTop = 0;
         return;
@@ -465,25 +495,32 @@
   document.querySelectorAll('form[data-kind]').forEach(form => {
     const submit = form.querySelector('[type="submit"]');
     let receipt;
+    let receiptSuite;
     form.addEventListener('input', () => { receipt = null; form.querySelector('.form-status').textContent = ''; });
     form.addEventListener('submit', event => {
       event.preventDefault();
       if (!form.reportValidity()) return;
       const status = form.querySelector('.form-status');
       const maintenance = form.dataset.kind === 'maintenance';
+      const suite = maintenance ? '' : syncTourSuite();
       const type = maintenance ? 'Maintenance' : 'Tour';
       try {
         const storagePrefix = 'summit-preview-' + form.dataset.kind + '-';
-        if (!receipt || sessionStorage.getItem(storagePrefix + receipt) === null) {
+        if (!receipt || receiptSuite !== suite || sessionStorage.getItem(storagePrefix + receipt) === null) {
           const reference = (maintenance ? 'M-' : 'T-') + crypto.randomUUID().slice(0, 8).toUpperCase();
           const record = { reference, type, time: new Date().toISOString() };
+          if (suite) record.suite = suite;
           if (maintenance) record.subject = form.elements.issue.value;
           sessionStorage.setItem(storagePrefix + reference, JSON.stringify(record));
           receipt = reference;
+          receiptSuite = suite;
         }
-        status.textContent = type + ' test receipt ' + receipt + ' saved in this tab. ' + (maintenance ? 'No work order was sent.' : 'No tour has been booked.');
+        status.textContent = es
+          ? 'Comprobante de prueba ' + receipt + ' guardado en esta pestaña. ' + (maintenance ? 'No se envió una orden de trabajo.' : 'No se ha reservado una visita.')
+          : type + ' test receipt ' + receipt + ' saved in this tab. ' + (maintenance ? 'No work order was sent.' : 'No tour has been booked.');
+        if (suite) status.textContent += es ? ' Oficina ' + suite + '.' : ' Suite ' + suite + '.';
       } catch {
-        status.textContent = 'The browser could not save this test receipt. Your entries are still here.';
+        status.textContent = (es ? 'El navegador no pudo guardar el comprobante. Los datos siguen en el formulario.' : 'The browser could not save this test receipt. Your entries are still here.');
       }
       status.focus();
     });
@@ -495,11 +532,11 @@
     clearReceipts.addEventListener('click', () => {
       const status = document.getElementById('receipt-status');
       try {
-        const keys = Object.keys(sessionStorage).filter(key => /^summit-preview-(leasing-T|maintenance-M)-[0-9A-F]{8}$/.test(key));
+        const keys = Object.keys(sessionStorage).filter(key => key === visitKey || /^summit-preview-(leasing-T|maintenance-M)-[0-9A-F]{8}$/.test(key));
         for (const key of keys) sessionStorage.removeItem(key);
-        status.textContent = keys.length ? 'Test receipts cleared from this tab.' : 'There are no test receipts in this tab.';
+        status.textContent = keys.length ? (es ? 'Se borraron los comprobantes y el historial de oficinas de esta pestaña.' : 'Receipts and suite history cleared from this tab.') : (es ? 'No hay registros de Summit en esta pestaña.' : 'There are no Summit records in this tab.');
       } catch {
-        status.textContent = 'Storage is unavailable. You can clear site data in your browser settings.';
+        status.textContent = (es ? 'El almacenamiento no está disponible. Puede borrar los datos del sitio en los ajustes del navegador.' : 'Storage is unavailable. You can clear site data in your browser settings.');
       }
     });
   }

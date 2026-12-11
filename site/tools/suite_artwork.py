@@ -43,6 +43,7 @@ PLANS = {
             (984, 247, 984, 312, 90),
             (925, 395, 861, 395, 90, -90),
         ],
+        'note': ('Kitchenette', 445, 157),
         'names': [('Upper-left private office','Office',187,211),('Lower-left private office','Office',112,530),('Lower-right private office','Office',739,514),('Reception · main bay','Reception',766,240),('Open work area · main bay','Work area',398,492)],
     },
     '230': {

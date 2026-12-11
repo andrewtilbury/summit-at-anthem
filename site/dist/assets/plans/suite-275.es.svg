@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="507" height="727" viewBox="278 4 507 727" role="img" aria-labelledby="title">
+<title id="title">Plano acotado de la oficina 275</title>
+<g fill="none" stroke-linecap="butt" stroke-linejoin="miter">
+<path stroke="#303931" stroke-width="4.2" d="M298 711V303H421V32H764V484H650V711H405 M298 711H324"/>
+<path stroke="#59645b" stroke-width="2" d="M422 32V24H566V32 M570 32V23H608V32 M610 32V24H746V32 M746 24H763V32"/>
+<path class="door-sweeps" stroke="#617065" stroke-width="2.4" d="M405 711A81 81 0 0 0 392.69 668.08"/>
+<path class="door-leaves" stroke="#303931" stroke-width="3.1" d="M324 711L392.69 668.08"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+<text x="590" y="155" font-size="20" fill="#303931">Zona superior</text>
+<text x="590" y="177" font-size="17" fill="#535c52">10 × 9 pies</text>
+<text x="524" y="372" font-size="20" fill="#303931">Zona central</text>
+<text x="524" y="394" font-size="17" fill="#535c52">14 × 5 pies</text>
+<text x="478" y="584" font-size="20" fill="#303931">Zona de entrada</text>
+<text x="478" y="606" font-size="17" fill="#535c52">11 × 7 pies</text>
+</g>
+</svg>

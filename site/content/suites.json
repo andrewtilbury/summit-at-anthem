@@ -21,7 +21,10 @@
       "marketed": true,
       "rateBasis": "$2.65 per rentable square foot per month",
       "priceAsOf": "2026-12-11",
-      "monthlyRent": 2655.3
+      "monthlyRent": 2655.3,
+      "privateOffices": 3,
+      "conferenceRoom": false,
+      "kitchenArea": "None"
     },
     {
       "suite": "220",
@@ -32,7 +35,7 @@
       "locator": "locator-220.webp",
       "pdf": "suite-220.pdf",
       "title": "Three private offices",
-      "layout": "Three private offices, reception and an open work area.",
+      "layout": "Three private offices, a private conference room, reception and a kitchenette.",
       "teamMin": 7,
       "teamMax": 11,
       "leaseType": "Modified Gross",
@@ -42,7 +45,10 @@
       "marketed": true,
       "rateBasis": "$2.65 per rentable square foot per month",
       "priceAsOf": "2026-12-11",
-      "monthlyRent": 4271.8
+      "monthlyRent": 4271.8,
+      "privateOffices": 3,
+      "conferenceRoom": true,
+      "kitchenArea": "Kitchenette"
     },
     {
       "suite": "230",
@@ -53,7 +59,7 @@
       "locator": "locator-230.webp",
       "pdf": "suite-230.pdf",
       "title": "Three private offices",
-      "layout": "Three private offices, a reception area, an open work area and a kitchenette.",
+      "layout": "Three private offices, a private conference room, reception and a kitchenette.",
       "teamMin": 8,
       "teamMax": 12,
       "leaseType": "Modified Gross",
@@ -63,7 +69,10 @@
       "marketed": true,
       "rateBasis": "$2.65 per rentable square foot per month",
       "priceAsOf": "2026-12-11",
-      "monthlyRent": 4571.25
+      "monthlyRent": 4571.25,
+      "privateOffices": 3,
+      "conferenceRoom": true,
+      "kitchenArea": "Kitchenette"
     },
     {
       "suite": "240",
@@ -74,7 +83,7 @@
       "locator": "locator-240.webp",
       "pdf": "suite-240.pdf",
       "title": "Private conference room",
-      "layout": "Three private offices, a conference room, reception and a kitchenette.",
+      "layout": "Three private offices, a private conference room, reception and a kitchenette.",
       "teamMin": 8,
       "teamMax": 12,
       "leaseType": "Modified Gross",
@@ -84,7 +93,10 @@
       "marketed": true,
       "rateBasis": "$2.65 per rentable square foot per month",
       "priceAsOf": "2026-12-11",
-      "monthlyRent": 4873.35
+      "monthlyRent": 4873.35,
+      "privateOffices": 3,
+      "conferenceRoom": true,
+      "kitchenArea": "Kitchenette"
     },
     {
       "suite": "250",
@@ -105,7 +117,10 @@
       "marketed": true,
       "rateBasis": "$3.50 / RSF / month",
       "priceAsOf": "2026-12-03",
-      "monthlyRent": 1771
+      "monthlyRent": 1771,
+      "privateOffices": 0,
+      "conferenceRoom": false,
+      "kitchenArea": "None"
     },
     {
       "suite": "255",
@@ -126,7 +141,10 @@
       "marketed": true,
       "rateBasis": "$3.50 / RSF / month",
       "priceAsOf": "2026-12-03",
-      "monthlyRent": 1494.5
+      "monthlyRent": 1494.5,
+      "privateOffices": 0,
+      "conferenceRoom": false,
+      "kitchenArea": "None"
     },
     {
       "suite": "260",
@@ -147,7 +165,10 @@
       "marketed": true,
       "rateBasis": "$3.50 / RSF / month",
       "priceAsOf": "2026-12-03",
-      "monthlyRent": 1844.5
+      "monthlyRent": 1844.5,
+      "privateOffices": 0,
+      "conferenceRoom": false,
+      "kitchenArea": "None"
     },
     {
       "suite": "265",
@@ -168,7 +189,10 @@
       "marketed": true,
       "rateBasis": "$3.50 / RSF / month",
       "priceAsOf": "2026-12-03",
-      "monthlyRent": 1862
+      "monthlyRent": 1862,
+      "privateOffices": 0,
+      "conferenceRoom": false,
+      "kitchenArea": "None"
     },
     {
       "suite": "270",
@@ -189,7 +213,10 @@
       "marketed": true,
       "rateBasis": "$3.50 / RSF / month",
       "priceAsOf": "2026-12-03",
-      "monthlyRent": 1246
+      "monthlyRent": 1246,
+      "privateOffices": 0,
+      "conferenceRoom": false,
+      "kitchenArea": "None"
     },
     {
       "suite": "275",
@@ -210,7 +237,10 @@
       "marketed": true,
       "rateBasis": "Flat monthly rate",
       "priceAsOf": "2026-12-03",
-      "monthlyRent": 990
+      "monthlyRent": 990,
+      "privateOffices": 0,
+      "conferenceRoom": false,
+      "kitchenArea": "None"
     },
     {
       "suite": "280",
@@ -231,7 +261,10 @@
       "marketed": true,
       "rateBasis": "$3.50 / RSF / month",
       "priceAsOf": "2026-12-03",
-      "monthlyRent": 3150
+      "monthlyRent": 3150,
+      "privateOffices": 3,
+      "conferenceRoom": false,
+      "kitchenArea": "None"
     }
   ]
 }

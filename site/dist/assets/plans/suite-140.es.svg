@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="778" height="728" viewBox="143 3 778 728" role="img" aria-labelledby="title">
+<title id="title">Plano acotado de la oficina 140</title>
+<g fill="none" stroke-linecap="butt" stroke-linejoin="miter">
+<path stroke="#303931" stroke-width="4.2" d="M161 402V22H383V82H500V293H797V399H896V683H844L834 704H161Z M383 82V284H238 M161 284H173 M161 403H217 M284 403H505V364 M500 293V298H505 M454 403V705"/>
+<path stroke="#59645b" stroke-width="2" d="M226 704V711H438V704 M474 704V711H682V704 M896 421H903V574H896 M241 279H286V287H241 M169 400H215V407H169"/>
+<path class="door-sweeps" stroke="#617065" stroke-width="2.4" d="M238 284A65 65 0 0 0 173.00 219.00 M217 403A67 67 0 0 0 284.00 470.00 M505 364A66 66 0 0 0 571.00 298.00"/>
+<path class="door-leaves" stroke="#303931" stroke-width="3.1" d="M173 284L173.00 219.00 M284 403L284.00 470.00 M505 298L571.00 298.00"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+<text x="271" y="141" font-size="20" fill="#303931">Despacho</text>
+<text x="271" y="163" font-size="17" fill="#535c52">10 × 12 pies</text>
+<text x="305" y="563" font-size="20" fill="#303931">Despacho</text>
+<text x="305" y="585" font-size="17" fill="#535c52">13 × 13 pies</text>
+<text x="675" y="533" font-size="20" fill="#303931">Despacho</text>
+<text x="675" y="555" font-size="17" fill="#535c52">20 × 19 pies</text>
+<text x="311" y="338" font-size="20" fill="#303931">Pasillo de entrada</text>
+<text x="311" y="360" font-size="17" fill="#535c52">15 × 5 pies</text>
+</g>
+</svg>

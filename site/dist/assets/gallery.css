@@ -36,3 +36,49 @@
   .album-track {--landscape:88%;--portrait:63%;padding-bottom:10px}
   .album-frame {height:clamp(205px,60vw,330px)}
 }
+
+.album-panel {display:none}
+.album-accordion .album-track {
+  gap:clamp(5px,.65vw,11px);height:clamp(320px,33vw,510px);overflow:clip;
+  align-items:stretch;padding:0;scroll-snap-type:none
+}
+.album-accordion .album-track::after {display:none}
+.album-accordion .album-slide {
+  position:relative;isolation:isolate;overflow:hidden;flex:1 1 0;min-width:0
+}
+.album-accordion .album-slide.current {flex-grow:6}
+.album-accordion .album-slide[hidden] {display:none}
+.album-accordion .album-frame {position:absolute;inset:0;height:100%}
+.album-accordion .album-frame img {transform:none}
+.album-accordion .album-frame::after {
+  content:"";position:absolute;inset:0;background:var(--sage);opacity:.36;pointer-events:none
+}
+.album-accordion .current .album-frame::after {opacity:0}
+.album-accordion .album-slide::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 53%,rgba(17,23,19,.17) 70%,rgba(17,23,19,.78));opacity:0
+}
+.album-accordion .album-slide.current::after {opacity:1}
+.album-accordion .album-slide figcaption {
+  position:absolute;z-index:1;left:clamp(20px,2.4vw,44px);right:12px;bottom:clamp(20px,2.4vw,40px);
+  padding:0;color:white;white-space:nowrap;opacity:0;transform:translateY(5px)
+}
+.album-accordion .album-slide.current figcaption {color:white;opacity:1;transform:none}
+.album-accordion .album-slide figcaption::before {background:#d39875;height:2px}
+.album-accordion .album-panel {
+  display:block;position:absolute;z-index:2;inset:0;width:100%;height:100%;cursor:pointer;
+  appearance:none;border:none;border-radius:0;background:transparent;padding:0
+}
+.album-accordion .album-panel:focus-visible {outline:2px solid white;outline-offset:-5px}
+@media(prefers-reduced-motion:no-preference) {
+  .album-accordion .album-frame::after {transition:opacity .55s cubic-bezier(.22,.68,.22,1)}
+  .album-accordion .album-slide {transition:flex-grow .65s cubic-bezier(.22,.68,.22,1)}
+  .album-accordion .album-slide::after {transition:opacity .32s ease}
+  .album-accordion .album-slide figcaption {transition:opacity .16s ease,transform .25s ease}
+  .album-accordion .album-slide.current figcaption {transition:opacity .35s ease .15s,transform .45s ease .1s}
+}
+@media(max-width:699px) {
+  .album-accordion .album-track {height:clamp(235px,75vw,355px)}
+  .album-accordion .album-slide.current {flex-grow:4}
+  .album-accordion .album-slide figcaption {left:12px;bottom:16px;font-size:1.2rem;white-space:normal}
+}

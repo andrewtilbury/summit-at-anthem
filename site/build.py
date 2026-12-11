@@ -7,6 +7,7 @@ from html import escape as esc
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from urllib.parse import urlencode
+from tools.localize import render_languages
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'dist'
@@ -55,7 +56,7 @@ def header(tour_url, active, *, homepage=False):
 <header class="site-head" id="site-header"><div class="head-row">
 <a class="brand-home" href="{home}" aria-label="Summit at Anthem home"><img class="brand-full" src="{prefix}assets/summit-motion.svg" width="1780" height="400" alt=""><img class="brand-mark" src="{prefix}assets/mark-motion.svg" width="400" height="400" alt=""></a>
 <nav class="head-nav" aria-label="Primary">{''.join(nav_link(item) for item in items)}</nav>
-<a class="tour-link action-hover" href="{esc(tour_url)}">Schedule a tour {action_arrow}</a>
+<!--language--><a class="tour-link action-hover" href="{esc(tour_url)}">Schedule a tour {action_arrow}</a>
 <button class="head-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" type="button"><span></span><span></span></button>
 </div><nav class="head-menu" id="mobile-nav" aria-label="Mobile navigation" hidden>{''.join(nav_link(item) for item in items)}</nav></header><div class="head-spacer" aria-hidden="true"></div>'''
 
@@ -64,13 +65,13 @@ def brokerage():
 <span>Soozi Jones-Walker · NV B.0001635.CORP</span>
 <span>Bobbi Miracle · NV BS.0145625.PC</span><a href="tel:+17023164500">702-316-4500</a></div>'''
 
-footer_lockup = (OUT/'assets/summit-footer.svg').read_text().strip()
+footer_lockup = (OUT/'assets/summit-footer.svg').read_text().strip().replace('<svg ', '<svg aria-hidden="true" focusable="false" ', 1)
 
-def footer(tour_url):
+def footer():
     return f'''<footer class="property-footer" id="footer"><div class="footer-frame">
 <div class="footer-signature"><a href="{prefix}index.html" aria-label="Summit at Anthem home">{footer_lockup}</a>
 <img class="footer-facade" src="{prefix}{versioned_asset('anthem-facade.svg')}" alt="" width="800" height="286" loading="lazy" decoding="async">
-<a class="footer-tour action-hover" href="{esc(tour_url)}">Schedule a tour <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+</div>
 <div class="footer-columns">
 <nav aria-label="Building resources"><h2>Building resources</h2><a href="{prefix}index.html#availability">Availability</a><a href="{prefix}directory.html">Building directory</a></nav>
 <section><h2>Leasing</h2>{brokerage()}</section>
@@ -91,7 +92,7 @@ def page(title, desc, content, *, prefetch=False, suite_id=None, active=None):
             f'<link rel="preload" as="image" media="{query}" href="assets/film/{esc(film[key])}">'
             for key, query in [('phonePoster', '(max-width: 650px)'), ('poster', '(min-width: 651px)')]
         )
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="form-action 'none'; object-src 'none'; base-uri 'none'; connect-src 'none'"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#e8e2d7"><title>{esc(title)} | Summit at Anthem</title><meta name="description" content="{esc(desc)}"><link rel="icon" href="{prefix}assets/mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="{prefix}assets/ethic-serif.woff" type="font/woff" crossorigin>{preload}<link rel="stylesheet" href="{prefix}{versioned_asset("site.css")}">{map_styles}<script src="{prefix}{versioned_asset("site.js")}" defer></script></head><body>{header(tour_url,active,homepage=prefetch)}<main id="main">{content}</main>{footer(tour_url)}</body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="form-action 'none'; object-src 'none'; base-uri 'none'; connect-src 'none'; script-src 'self'; frame-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#e8e2d7"><title>{esc(title)} | Summit at Anthem</title><meta name="description" content="{esc(desc)}"><link rel="icon" href="{prefix}assets/mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="{prefix}assets/ethic-serif.woff" type="font/woff" crossorigin>{preload}<link rel="stylesheet" href="{prefix}{versioned_asset("site.css")}">{map_styles}<script src="{prefix}{versioned_asset("site.js")}" defer></script></head><body>{header(tour_url,active,homepage=prefetch)}<main id="main">{content}</main>{footer()}</body></html>'''
 
 def linkbtn(href,label,style='dark'):
     return f'<a class="button {style} action-hover" href="{esc(href)}">{esc(label)} {action_arrow}</a>'
@@ -120,8 +121,9 @@ def suite_plan(suite):
     north = orientation['suites'].get(n, {}).get('north')
     bearing = compass(north) if north is not None else ''
     source = prefix + versioned_asset('plans/' + suite['plan'])
+    note = '<p class="micro">The reference plan shows the kitchenette sink at upper center. The private conference room location is unverified.</p>' if n == '220' else ''
     return f'''<figure class="suite-drawing"><figcaption>Suite plan{bearing}</figcaption>
-<div class="suite-art"><img src="{source}" alt="{esc(label)}" decoding="async" fetchpriority="high"></div></figure>'''
+<div class="suite-art"><img src="{source}" alt="{esc(label)}" decoding="async" fetchpriority="high"></div>{note}</figure>'''
 
 def suite_locator(s):
     floor = next(level for level in floor_maps if level['floor'] == s['floor'])
@@ -150,6 +152,13 @@ def suite_detail(s, *, drawer=False):
     back = f'{prefix}index.html?floor={s["floor"]}#suite-{n}'
     exposure = orientation['suites'].get(n, {}).get('exposure')
     facts = [('Lease structure', s.get('leaseType') or 'Confirm with leasing')]
+    amenities = []
+    if s.get('conferenceRoom'):
+        amenities.append('Private conference room')
+    if s.get('kitchenArea') in ('Kitchen', 'Kitchenette'):
+        amenities.append(s['kitchenArea'].lower())
+    if amenities:
+        facts.append(('In-suite amenities', ' and '.join(amenities)))
     if exposure:
         facts.append(('Exposure', exposure))
     facts.append(('Estimated team size', f'{s["teamMin"]}–{s["teamMax"]} people'))
@@ -157,7 +166,7 @@ def suite_detail(s, *, drawer=False):
     heading = f'<h2 id="suite-drawer-heading">Suite {n}.</h2>' if drawer else f'<h1>Suite {n}.</h1>'
     return_link = '' if drawer else f'<a class="line-link return-to-floor" href="{back}">Back to {level.lower()} availability</a>'
     if drawer:
-        tour = '#tour'
+        tour = f'?suite={n}#tour'
     return f'''<article class="leasing-sheet pad" data-floor="{s["floor"]}" data-suite="{n}">
 {return_link}
 <header class="leasing-title">{heading}
@@ -174,7 +183,7 @@ def inp(name,label,kind='text',required=False,ac=None):
     return f'<label>{label}<input name="{name}" type="{kind}"'+(' required' if required else '')+(f' autocomplete="{ac}"' if ac else '')+'></label>'
 
 def leasing_form():
-    return f'''<form class="inquiry" data-kind="leasing"><div class="form-grid">{inp("name","Name","text",True,"name")}{inp("email","Email","email",True,"email")}{inp("company","Company (optional)","text",False,"organization")}{inp("phone","Phone (optional)","tel",False,"tel")}<label class="wide">Message (optional)<textarea name="message" rows="2"></textarea></label><label class="wide opt-in"><input type="checkbox" name="updates"> Email me occasional availability updates.</label></div><p class="form-note">Preview only. Use sample details. No tour will be booked. <a href="legal.html#privacy">How this form uses your information</a>.</p><button class="button dark action-hover" type="submit" disabled>Schedule a tour {action_arrow}</button><p class="form-status" role="status" tabindex="-1"></p><noscript>Enable JavaScript to test this form.</noscript></form>'''
+    return f'''<form class="inquiry" data-kind="leasing"><p class="tour-suite-context" hidden></p><div class="form-grid">{inp("name","Name","text",True,"name")}{inp("email","Email","email",True,"email")}{inp("company","Company (optional)","text",False,"organization")}{inp("phone","Phone (optional)","tel",False,"tel")}<label class="wide">Message (optional)<textarea name="message" rows="2"></textarea></label><label class="wide opt-in"><input type="checkbox" name="updates"> Email me occasional availability updates (optional; preview does not enroll you).</label></div><p class="form-note">Use sample details. This test stays on your device. For a tour, call Commercial Executives at <a href="tel:+17023164500">702-316-4500</a>. <a href="legal.html#privacy">How this form uses your information</a>.</p><button class="button dark action-hover" type="submit" disabled>Schedule a tour {action_arrow}</button><p class="form-status" role="status" tabindex="-1"></p><noscript>Enable JavaScript to test this form.</noscript></form>'''
 
 def gallery():
     sequence = media['gallery']['sequence']
@@ -187,7 +196,8 @@ def gallery():
         slides.append(f'''<figure id="photo-{esc(slot)}" class="album-slide {shape}">
 <div class="album-frame"><img src="{src}" alt="{esc(item["alt"])}" width="{width}" height="{height}"
 loading="lazy" decoding="async" style="object-position:{esc(item["position"])}"></div>
-<figcaption>{esc(item["caption"])}</figcaption></figure>''')
+<figcaption>{esc(item["caption"])}</figcaption>
+<button type="button" class="album-panel" aria-label="{esc(item["caption"])}"></button></figure>''')
     return f'''<section class="property-album pad" id="gallery" aria-labelledby="album-heading">
 <div class="album-heading"><h2 id="album-heading">Around the building.</h2>
 <div class="album-controls" hidden><button type="button" data-step="-1" aria-controls="album-track" aria-label="Previous photograph">Previous</button>
@@ -280,15 +290,37 @@ def availability():
         tabs.append(f'<a href="?floor={floor}#floor-{floor}" data-floor-choice="{floor}">{name} <small>{count} available</small></a>')
         views.append(floor_map(level,inventory_by_id))
     for s in suites:
-        n=s['suite']
-        rows.append(f'<tr id="suite-{n}" data-suite="{n}" data-floor="{s["floor"]}" data-min="{s["teamMin"]}" data-max="{s["teamMax"]}"><th scope="row"><a href="{suiteurl(s)}" data-select="{n}">Suite {n}</a><small class="suite-status">{esc(s["status"])}</small></th><td>{s["rsf"]:,}</td><td>{esc(monthly_rent(s))}</td></tr>')
+        n = s['suite']
+        offices = s['privateOffices']
+        conference = s['conferenceRoom']
+        kitchen = s['kitchenArea']
+        lease = {'Modified Gross': 'Modified gross', 'Full Service Gross': 'Full-service gross'}[s['leaseType']]
+        features = [f'{offices} private office' + ('' if offices == 1 else 's') if offices else 'Open office']
+        if conference:
+            features.append('Conference room')
+        elif conference is None:
+            features.append('Conference room: confirm with leasing')
+        if kitchen is None:
+            features.append('Kitchen: confirm with leasing')
+        elif kitchen != 'None':
+            features.append(kitchen)
+        absent = '<span aria-hidden="true">—</span><span class="inventory-sr">None</span>'
+        conference_text = 'Confirm with leasing' if conference is None else 'Yes' if conference else absent
+        kitchen_text = 'Confirm with leasing' if kitchen is None else absent if kitchen == 'None' else esc(kitchen)
+        rows.append(f'''<tr id="suite-{n}" data-suite="{n}" data-floor="{s["floor"]}" data-min="{s["teamMin"]}" data-max="{s["teamMax"]}">
+<th scope="row"><a href="{suiteurl(s)}" data-select="{n}">Suite {n}</a><small class="suite-status">{esc(s["status"])}</small>
+<small class="compact-features">{esc(" · ".join(features))}</small></th>
+<td>{s["rsf"]:,}</td><td class="inventory-extra">{offices}</td><td class="inventory-extra">{conference_text}</td>
+<td class="inventory-extra">{kitchen_text}</td><td class="inventory-extra">{esc(lease)}</td>
+<td>{esc(monthly_rent(s))}<small class="compact-lease">{esc(lease)}</small></td></tr>''')
     choices = [('all','Any size')] + [(str(n),f'{n} people') for n in (2,4,6,8,10,12)]
     details = ''.join(f'<template id="detail-{s["suite"]}">{suite_detail(s, drawer=True)}</template>' for s in suites)
     return f'''<section class="availability pad" id="availability"><div class="section-intro"><h2>Available suites.</h2></div>
 <div class="floor-atlas" id="floor-plans"><nav class="floor-choices" aria-label="Choose a floor">{''.join(tabs)}</nav>{''.join(views)}</div>
 <div class="inventory-table" id="suite-list"><div class="inventory-heading"><h3>Suite availability</h3><div class="filters js-only">{select('fit','Team size',choices)}</div></div>
 <p class="inventory-count" role="status">{len(suites)} suites</p>
-<table><thead><tr><th scope="col">Suite</th><th scope="col">Estimated square feet</th><th scope="col">Monthly rent</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
+<label class="inventory-view-choice"><input type="checkbox" aria-controls="suite-comparison"> Show all columns</label>
+<div class="inventory-scroll"><table id="suite-comparison"><thead><tr><th scope="col">Suite</th><th scope="col">Estimated square feet</th><th scope="col" class="inventory-extra">Private offices</th><th scope="col" class="inventory-extra">In-suite conference room</th><th scope="col" class="inventory-extra">In-suite kitchen</th><th scope="col" class="inventory-extra">Lease structure</th><th scope="col">Monthly rent</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <div class="empty" hidden><p>No suites match this team size on this floor.</p><button class="text-button" type="button" id="reset">Show all team sizes</button></div>
 <p class="micro">Monthly asking rents are subject to change.</p></div></section>
 {details}<dialog id="suite-drawer" class="suite-drawer" aria-labelledby="suite-drawer-heading">
@@ -306,7 +338,7 @@ spaces=f'''<section class="spaces pad" id="building"><figure>{pic("walk")}</figu
 tour=f'''<section class="tour pad" id="tour"><div class="tour-copy"><h2>Schedule a tour.</h2><div class="broker">{brokerage()}</div></div>{leasing_form()}</section>'''
 (OUT/'index.html').write_text(page('Boutique executive suites in the heart of Henderson','Explore boutique executive office suites at Summit at Anthem in Henderson, Nevada. See the shared amenities, compare floor plans and schedule a tour.',hero+spaces+location()+gallery()+availability()+tour,prefetch=True))
 (OUT/'gallery.html').write_text(page('Gallery','Photographs of the offices, shared spaces and grounds at Summit at Anthem in Henderson.',gallery_page(),active='gallery.html'))
-tenant=f'''<section class="utility-page pad"><div><h1>Maintenance<br>requests.</h1><p>For building or suite repairs, contact Regent Partners.</p><p class="micro">For an urgent building issue, use the after-hours contact in your tenant materials.</p></div><form class="inquiry" data-kind="maintenance"><div class="form-grid">{inp("suite","Suite number","text",True)}{inp("name","Name","text",True,"name")}{inp("email","Email","email",True,"email")}{inp("phone","Phone (optional)","tel",False,"tel")}{select("issue","Issue category",[("General","General maintenance"),("Climate","Heating or cooling"),("Plumbing","Plumbing"),("Lighting","Lighting or electrical"),("Access","Building access"),("Cleaning","Cleaning")])}<label class="wide">Issue description<textarea rows="4" name="message" required></textarea></label></div><p class="form-note">Preview only. Use sample details. No work order will be sent. <a href="legal.html#privacy">How this form uses your information</a>.</p><button class="button dark action-hover" type="submit" disabled>Test maintenance request {action_arrow}</button><p class="form-status" role="status" tabindex="-1"></p><noscript>Enable JavaScript to test this form.</noscript></form></section>'''
+tenant=f'''<section class="utility-page pad"><div><h1>Maintenance<br>requests.</h1><p>For building or suite repairs, contact Regent Partners.</p><p class="micro">For an urgent building issue, use the after-hours contact in your tenant materials.</p></div><form class="inquiry" data-kind="maintenance"><div class="form-grid">{inp("suite","Suite number","text",True)}{inp("name","Name","text",True,"name")}{inp("email","Email","email",True,"email")}{inp("phone","Phone (optional)","tel",False,"tel")}{select("issue","Issue category",[("General","General maintenance"),("Climate","Heating or cooling"),("Plumbing","Plumbing"),("Lighting","Lighting or electrical"),("Access","Building access"),("Cleaning","Cleaning")])}<label class="wide">Issue description<textarea rows="4" name="message" required></textarea></label></div><p class="form-note">Use sample details. This test stays on your device. For repairs, call Regent Partners at <a href="tel:+17029145715">702-914-5715</a>. <a href="legal.html#privacy">How this form uses your information</a>.</p><button class="button dark action-hover" type="submit" disabled>Test maintenance request {action_arrow}</button><p class="form-status" role="status" tabindex="-1"></p><noscript>Enable JavaScript to test this form.</noscript></form></section>'''
 (OUT/'tenants.html').write_text(page('Tenant services','Maintenance request preview for current Summit at Anthem tenants.',tenant))
 legal = (ROOT/'content'/'legal.html').read_text()
 (OUT/'legal.html').write_text(page('Legal and disclosures', 'Commercial leasing terms, Nevada brokerage disclosures, accessibility, privacy and website terms for Summit at Anthem.', legal))
@@ -335,3 +367,5 @@ for s in suites:
     content=suite_detail(s)
     (OUT/'suites'/f'{n}.html').write_text(page(f'Suite {n} floor plan',s['layout'],content,suite_id=n))
 (OUT/'robots.txt').write_text('User-agent: *\nDisallow: /\n')
+
+render_languages()

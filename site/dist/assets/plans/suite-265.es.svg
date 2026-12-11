@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="401" height="729" viewBox="332 3 401 729" role="img" aria-labelledby="title">
+<title id="title">Plano acotado de la oficina 265</title>
+<g fill="none" stroke-linecap="butt" stroke-linejoin="miter">
+<path stroke="#303931" stroke-width="4.2" d="M351 571V44H707V168L712 173V660L707 666V711H428V706 M428 631V571H351 M549 711V566H624 M702 566H712"/>
+<path stroke="#59645b" stroke-width="2" d="M381 44L392 23H438V44 M455 44V23H505V44 M521 44V23H566L579 44"/>
+<path class="door-sweeps" stroke="#617065" stroke-width="2.4" d="M624 566A78 78 0 0 1 702.00 488.00 M428 631A75 75 0 0 1 503.00 706.00"/>
+<path class="door-leaves" stroke="#303931" stroke-width="3.1" d="M702 566L702.00 488.00 M428 706L503.00 706.00"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+<text x="533" y="279" font-size="20" fill="#303931">Espacio abierto</text>
+<text x="533" y="301" font-size="17" fill="#535c52">14 × 21 pies</text>
+<text x="632" y="635" font-size="20" fill="#303931">Almacén</text>
+<text x="632" y="657" font-size="17" fill="#535c52">6 × 6 pies</text>
+</g>
+</svg>

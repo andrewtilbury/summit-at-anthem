@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1058" height="525" viewBox="2 105 1058 525" role="img" aria-labelledby="title">
+<title id="title">Plano acotado de la oficina 240</title>
+<g fill="none" stroke-linecap="butt" stroke-linejoin="miter">
+<path stroke="#303931" stroke-width="4.2" d="M1037 445V129H38V158H23V612H933V584L948 578H971 M1037 445H1031 M1031 505V518 M311 129V372H302 M311 371H315 M23 372H242 M211 372V383 M211 612V444 M590 129V371H371 M590 371H594 M650 371H974 M938 371V445H971 M485 463H615V612"/>
+<path stroke="#59645b" stroke-width="2" d="M178 129V124H301V129 M321 129V124H441V129 M615 129V124H736V129 M757 129V124H879V129 M1037 149H1042V231H1037 M570 466V564H608V611 M579 528H605V549H579Z M559 612V565H570"/>
+<path class="door-sweeps" stroke="#617065" stroke-width="2.4" d="M242 372A60 60 0 0 1 302.00 312.00 M371 371A56 56 0 0 0 315.00 315.00 M371 371A56 56 0 0 1 315.00 427.00 M650 371A56 56 0 0 0 594.00 315.00 M650 371A56 56 0 0 1 594.00 427.00 M211 444A61 61 0 0 1 150.00 383.00 M971 445A60 60 0 0 0 1031.00 505.00 M971 578A60 60 0 0 1 1031.00 518.00"/>
+<path class="door-leaves" stroke="#303931" stroke-width="3.1" d="M302 372L302.00 312.00 M315 371L315.00 315.00 M315 371L315.00 427.00 M594 371L594.00 315.00 M594 371L594.00 427.00 M211 383L150.00 383.00 M1031 445L1031.00 505.00 M1031 578L1031.00 518.00"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+<text x="168" y="242" font-size="20" fill="#303931">Despacho</text>
+<text x="168" y="264" font-size="17" fill="#535c52">15 × 13 pies</text>
+<text x="448" y="240" font-size="20" fill="#303931">Despacho</text>
+<text x="448" y="262" font-size="17" fill="#535c52">14 × 13 pies</text>
+<text x="115" y="507" font-size="20" fill="#303931">Despacho</text>
+<text x="115" y="529" font-size="17" fill="#535c52">10 × 12 pies</text>
+<text x="809" y="244" font-size="20" fill="#303931">Reuniones</text>
+<text x="809" y="266" font-size="17" fill="#535c52">23 × 13 pies</text>
+<text x="773" y="489" font-size="20" fill="#303931">Recepción</text>
+<text x="773" y="511" font-size="17" fill="#535c52">17 × 12 pies</text>
+<text x="477" y="523" font-size="20" fill="#303931">Cocineta</text>
+<text x="477" y="545" font-size="17" fill="#535c52">7 × 8 pies</text>
+</g>
+</svg>
