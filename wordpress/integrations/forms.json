@@ -1,0 +1,1090 @@
+[
+  {
+    "title": "Summit | Leasing | EN",
+    "form": {
+      "fields": [
+        {
+          "element": "input_text",
+          "attributes": {
+            "type": "text",
+            "name": "name",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Name",
+            "help_message": "",
+            "visible": true,
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "This field is required."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Name"
+          },
+          "editor_options": {
+            "template": "inputText"
+          },
+          "index": 0,
+          "uniqElKey": "el_summit_name"
+        },
+        {
+          "index": 1,
+          "element": "input_email",
+          "attributes": {
+            "type": "email",
+            "name": "email",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Email",
+            "label_placement": "",
+            "help_message": "",
+            "admin_field_label": "Email",
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "This field is required."
+              },
+              "email": {
+                "value": true,
+                "message": "This field must contain a valid email",
+                "global": true
+              }
+            },
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Email Address",
+            "icon_class": "ff-edit-email",
+            "template": "inputText"
+          },
+          "uniqElKey": "el_summit_email"
+        },
+        {
+          "element": "input_text",
+          "attributes": {
+            "type": "text",
+            "name": "company",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Company",
+            "help_message": "",
+            "visible": true,
+            "validation_rules": {
+              "required": {
+                "value": false,
+                "message": "This field is required."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Company"
+          },
+          "editor_options": {
+            "template": "inputText"
+          },
+          "index": 2,
+          "uniqElKey": "el_summit_company"
+        },
+        {
+          "element": "input_text",
+          "attributes": {
+            "type": "text",
+            "name": "phone",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Phone",
+            "help_message": "",
+            "visible": true,
+            "validation_rules": {
+              "required": {
+                "value": false,
+                "message": "This field is required."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Phone"
+          },
+          "editor_options": {
+            "template": "inputText"
+          },
+          "index": 3,
+          "uniqElKey": "el_summit_phone"
+        },
+        {
+          "index": 4,
+          "element": "input_hidden",
+          "attributes": {
+            "type": "hidden",
+            "name": "suite",
+            "value": ""
+          },
+          "settings": {
+            "admin_field_label": "Suite",
+            "label": "Suite",
+            "help_message": "",
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Hidden Field",
+            "icon_class": "icon-eye-slash",
+            "template": "inputHidden"
+          },
+          "uniqElKey": "el_summit_suite"
+        },
+        {
+          "index": 5,
+          "element": "input_hidden",
+          "attributes": {
+            "type": "hidden",
+            "name": "language",
+            "value": "en"
+          },
+          "settings": {
+            "admin_field_label": "Language",
+            "label": "Language",
+            "help_message": "",
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Hidden Field",
+            "icon_class": "icon-eye-slash",
+            "template": "inputHidden"
+          },
+          "uniqElKey": "el_summit_language"
+        },
+        {
+          "index": 6,
+          "element": "input_checkbox",
+          "attributes": {
+            "type": "checkbox",
+            "name": "updates",
+            "value": []
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Leasing updates",
+            "admin_field_label": "Leasing updates",
+            "label_placement": "",
+            "display_type": "",
+            "help_message": "",
+            "validation_rules": {
+              "required": {
+                "value": false,
+                "message": "This field is required."
+              }
+            },
+            "conditional_logics": [],
+            "advanced_options": [
+              {
+                "label": "Email me leasing updates.",
+                "value": "yes"
+              }
+            ]
+          },
+          "options": {
+            "yes": "Email me leasing updates."
+          },
+          "editor_options": {
+            "title": "Check Box",
+            "icon_class": "icon-check-square-o",
+            "template": "inputCheckbox"
+          },
+          "uniqElKey": "el_summit_updates"
+        },
+        {
+          "index": 7,
+          "element": "input_hidden",
+          "attributes": {
+            "type": "hidden",
+            "name": "consent_version",
+            "value": "leasing-updates-v1"
+          },
+          "settings": {
+            "admin_field_label": "Consent version",
+            "label": "Consent version",
+            "help_message": "",
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Hidden Field",
+            "icon_class": "icon-eye-slash",
+            "template": "inputHidden"
+          },
+          "uniqElKey": "el_summit_consent_version"
+        }
+      ],
+      "submitButton": {
+        "uniqElKey": "el_1524065200616",
+        "element": "button",
+        "attributes": {
+          "type": "submit",
+          "class": ""
+        },
+        "settings": {
+          "align": "left",
+          "button_style": "default",
+          "container_class": "",
+          "help_message": "",
+          "background_color": "#1a7efb",
+          "button_size": "md",
+          "color": "#ffffff",
+          "button_ui": {
+            "type": "default",
+            "text": "Schedule a tour",
+            "img_url": ""
+          }
+        },
+        "editor_options": {
+          "title": "Submit Button"
+        }
+      }
+    },
+    "formSettings": {
+      "confirmation": {
+        "redirectTo": "samePage",
+        "samePageFormBehavior": "hide_form",
+        "messageToShow": "Your request has been received."
+      }
+    }
+  },
+  {
+    "title": "Summit | Tenant services | EN",
+    "form": {
+      "fields": [
+        {
+          "element": "input_text",
+          "attributes": {
+            "type": "text",
+            "name": "name",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Name",
+            "help_message": "",
+            "visible": true,
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "This field is required."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Name"
+          },
+          "editor_options": {
+            "template": "inputText"
+          },
+          "index": 0,
+          "uniqElKey": "el_summit_name"
+        },
+        {
+          "index": 1,
+          "element": "input_email",
+          "attributes": {
+            "type": "email",
+            "name": "email",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Email",
+            "label_placement": "",
+            "help_message": "",
+            "admin_field_label": "Email",
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "This field is required."
+              },
+              "email": {
+                "value": true,
+                "message": "This field must contain a valid email",
+                "global": true
+              }
+            },
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Email Address",
+            "icon_class": "ff-edit-email",
+            "template": "inputText"
+          },
+          "uniqElKey": "el_summit_email"
+        },
+        {
+          "element": "input_text",
+          "attributes": {
+            "type": "text",
+            "name": "phone",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Phone",
+            "help_message": "",
+            "visible": true,
+            "validation_rules": {
+              "required": {
+                "value": false,
+                "message": "This field is required."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Phone"
+          },
+          "editor_options": {
+            "template": "inputText"
+          },
+          "index": 2,
+          "uniqElKey": "el_summit_phone"
+        },
+        {
+          "element": "input_text",
+          "attributes": {
+            "type": "text",
+            "name": "suite",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Suite",
+            "help_message": "",
+            "visible": true,
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "This field is required."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Suite"
+          },
+          "editor_options": {
+            "template": "inputText"
+          },
+          "index": 3,
+          "uniqElKey": "el_summit_suite"
+        },
+        {
+          "index": 4,
+          "element": "input_hidden",
+          "attributes": {
+            "type": "hidden",
+            "name": "language",
+            "value": "en"
+          },
+          "settings": {
+            "admin_field_label": "Language",
+            "label": "Language",
+            "help_message": "",
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Hidden Field",
+            "icon_class": "icon-eye-slash",
+            "template": "inputHidden"
+          },
+          "uniqElKey": "el_summit_language"
+        },
+        {
+          "index": 5,
+          "element": "select",
+          "attributes": {
+            "name": "issue",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "label": "Request type",
+            "help_message": "",
+            "container_class": "",
+            "label_placement": "",
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "This field is required."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Request type",
+            "advanced_options": [
+              {
+                "label": "General maintenance",
+                "value": "General"
+              },
+              {
+                "label": "Heating or cooling",
+                "value": "Climate"
+              },
+              {
+                "label": "Plumbing",
+                "value": "Plumbing"
+              },
+              {
+                "label": "Lighting or electrical",
+                "value": "Lighting"
+              },
+              {
+                "label": "Building access",
+                "value": "Access"
+              },
+              {
+                "label": "Cleaning",
+                "value": "Cleaning"
+              }
+            ]
+          },
+          "options": {
+            "General": "General maintenance",
+            "Climate": "Heating or cooling",
+            "Plumbing": "Plumbing",
+            "Lighting": "Lighting or electrical",
+            "Access": "Building access",
+            "Cleaning": "Cleaning"
+          },
+          "editor_options": {
+            "title": "Dropdown",
+            "icon_class": "icon-caret-square-o-down",
+            "element": "select",
+            "template": "select"
+          },
+          "uniqElKey": "el_summit_issue"
+        },
+        {
+          "index": 6,
+          "element": "textarea",
+          "attributes": {
+            "name": "message",
+            "value": "",
+            "id": "",
+            "class": "",
+            "rows": 4,
+            "cols": 2
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Request details",
+            "admin_field_label": "Request details",
+            "label_placement": "",
+            "help_message": "",
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "This field is required."
+              }
+            },
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Text Area",
+            "icon_class": "ff-edit-textarea",
+            "template": "inputTextarea"
+          },
+          "uniqElKey": "el_summit_message"
+        }
+      ],
+      "submitButton": {
+        "uniqElKey": "el_1524065200616",
+        "element": "button",
+        "attributes": {
+          "type": "submit",
+          "class": ""
+        },
+        "settings": {
+          "align": "left",
+          "button_style": "default",
+          "container_class": "",
+          "help_message": "",
+          "background_color": "#1a7efb",
+          "button_size": "md",
+          "color": "#ffffff",
+          "button_ui": {
+            "type": "default",
+            "text": "Submit request",
+            "img_url": ""
+          }
+        },
+        "editor_options": {
+          "title": "Submit Button"
+        }
+      }
+    },
+    "formSettings": {
+      "confirmation": {
+        "redirectTo": "samePage",
+        "samePageFormBehavior": "hide_form",
+        "messageToShow": "Your request has been received."
+      }
+    }
+  },
+  {
+    "title": "Summit | Leasing | ES",
+    "form": {
+      "fields": [
+        {
+          "element": "input_text",
+          "attributes": {
+            "type": "text",
+            "name": "name",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Nombre",
+            "help_message": "",
+            "visible": true,
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "Campo obligatorio."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Nombre"
+          },
+          "editor_options": {
+            "template": "inputText"
+          },
+          "index": 0,
+          "uniqElKey": "el_summit_name"
+        },
+        {
+          "index": 1,
+          "element": "input_email",
+          "attributes": {
+            "type": "email",
+            "name": "email",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Correo electrónico",
+            "label_placement": "",
+            "help_message": "",
+            "admin_field_label": "Correo electrónico",
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "Campo obligatorio."
+              },
+              "email": {
+                "value": true,
+                "message": "This field must contain a valid email",
+                "global": true
+              }
+            },
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Email Address",
+            "icon_class": "ff-edit-email",
+            "template": "inputText"
+          },
+          "uniqElKey": "el_summit_email"
+        },
+        {
+          "element": "input_text",
+          "attributes": {
+            "type": "text",
+            "name": "company",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Empresa",
+            "help_message": "",
+            "visible": true,
+            "validation_rules": {
+              "required": {
+                "value": false,
+                "message": "Campo obligatorio."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Empresa"
+          },
+          "editor_options": {
+            "template": "inputText"
+          },
+          "index": 2,
+          "uniqElKey": "el_summit_company"
+        },
+        {
+          "element": "input_text",
+          "attributes": {
+            "type": "text",
+            "name": "phone",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Teléfono",
+            "help_message": "",
+            "visible": true,
+            "validation_rules": {
+              "required": {
+                "value": false,
+                "message": "Campo obligatorio."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Teléfono"
+          },
+          "editor_options": {
+            "template": "inputText"
+          },
+          "index": 3,
+          "uniqElKey": "el_summit_phone"
+        },
+        {
+          "index": 4,
+          "element": "input_hidden",
+          "attributes": {
+            "type": "hidden",
+            "name": "suite",
+            "value": ""
+          },
+          "settings": {
+            "admin_field_label": "Suite",
+            "label": "Suite",
+            "help_message": "",
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Hidden Field",
+            "icon_class": "icon-eye-slash",
+            "template": "inputHidden"
+          },
+          "uniqElKey": "el_summit_suite"
+        },
+        {
+          "index": 5,
+          "element": "input_hidden",
+          "attributes": {
+            "type": "hidden",
+            "name": "language",
+            "value": "es"
+          },
+          "settings": {
+            "admin_field_label": "Idioma",
+            "label": "Idioma",
+            "help_message": "",
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Hidden Field",
+            "icon_class": "icon-eye-slash",
+            "template": "inputHidden"
+          },
+          "uniqElKey": "el_summit_language"
+        },
+        {
+          "index": 6,
+          "element": "input_checkbox",
+          "attributes": {
+            "type": "checkbox",
+            "name": "updates",
+            "value": []
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Novedades de arrendamiento",
+            "admin_field_label": "Novedades de arrendamiento",
+            "label_placement": "",
+            "display_type": "",
+            "help_message": "",
+            "validation_rules": {
+              "required": {
+                "value": false,
+                "message": "Campo obligatorio."
+              }
+            },
+            "conditional_logics": [],
+            "advanced_options": [
+              {
+                "label": "Enviarme novedades por correo electrónico.",
+                "value": "yes"
+              }
+            ]
+          },
+          "options": {
+            "yes": "Enviarme novedades por correo electrónico."
+          },
+          "editor_options": {
+            "title": "Check Box",
+            "icon_class": "icon-check-square-o",
+            "template": "inputCheckbox"
+          },
+          "uniqElKey": "el_summit_updates"
+        },
+        {
+          "index": 7,
+          "element": "input_hidden",
+          "attributes": {
+            "type": "hidden",
+            "name": "consent_version",
+            "value": "leasing-updates-v1"
+          },
+          "settings": {
+            "admin_field_label": "Versión del consentimiento",
+            "label": "Versión del consentimiento",
+            "help_message": "",
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Hidden Field",
+            "icon_class": "icon-eye-slash",
+            "template": "inputHidden"
+          },
+          "uniqElKey": "el_summit_consent_version"
+        }
+      ],
+      "submitButton": {
+        "uniqElKey": "el_1524065200616",
+        "element": "button",
+        "attributes": {
+          "type": "submit",
+          "class": ""
+        },
+        "settings": {
+          "align": "left",
+          "button_style": "default",
+          "container_class": "",
+          "help_message": "",
+          "background_color": "#1a7efb",
+          "button_size": "md",
+          "color": "#ffffff",
+          "button_ui": {
+            "type": "default",
+            "text": "Solicitar una visita",
+            "img_url": ""
+          }
+        },
+        "editor_options": {
+          "title": "Submit Button"
+        }
+      }
+    },
+    "formSettings": {
+      "confirmation": {
+        "redirectTo": "samePage",
+        "samePageFormBehavior": "hide_form",
+        "messageToShow": "Hemos recibido su solicitud."
+      }
+    }
+  },
+  {
+    "title": "Summit | Tenant services | ES",
+    "form": {
+      "fields": [
+        {
+          "element": "input_text",
+          "attributes": {
+            "type": "text",
+            "name": "name",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Nombre",
+            "help_message": "",
+            "visible": true,
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "Campo obligatorio."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Nombre"
+          },
+          "editor_options": {
+            "template": "inputText"
+          },
+          "index": 0,
+          "uniqElKey": "el_summit_name"
+        },
+        {
+          "index": 1,
+          "element": "input_email",
+          "attributes": {
+            "type": "email",
+            "name": "email",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Correo electrónico",
+            "label_placement": "",
+            "help_message": "",
+            "admin_field_label": "Correo electrónico",
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "Campo obligatorio."
+              },
+              "email": {
+                "value": true,
+                "message": "This field must contain a valid email",
+                "global": true
+              }
+            },
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Email Address",
+            "icon_class": "ff-edit-email",
+            "template": "inputText"
+          },
+          "uniqElKey": "el_summit_email"
+        },
+        {
+          "element": "input_text",
+          "attributes": {
+            "type": "text",
+            "name": "phone",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Teléfono",
+            "help_message": "",
+            "visible": true,
+            "validation_rules": {
+              "required": {
+                "value": false,
+                "message": "Campo obligatorio."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Teléfono"
+          },
+          "editor_options": {
+            "template": "inputText"
+          },
+          "index": 2,
+          "uniqElKey": "el_summit_phone"
+        },
+        {
+          "element": "input_text",
+          "attributes": {
+            "type": "text",
+            "name": "suite",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Suite",
+            "help_message": "",
+            "visible": true,
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "Campo obligatorio."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Suite"
+          },
+          "editor_options": {
+            "template": "inputText"
+          },
+          "index": 3,
+          "uniqElKey": "el_summit_suite"
+        },
+        {
+          "index": 4,
+          "element": "input_hidden",
+          "attributes": {
+            "type": "hidden",
+            "name": "language",
+            "value": "es"
+          },
+          "settings": {
+            "admin_field_label": "Idioma",
+            "label": "Idioma",
+            "help_message": "",
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Hidden Field",
+            "icon_class": "icon-eye-slash",
+            "template": "inputHidden"
+          },
+          "uniqElKey": "el_summit_language"
+        },
+        {
+          "index": 5,
+          "element": "select",
+          "attributes": {
+            "name": "issue",
+            "value": "",
+            "id": "",
+            "class": ""
+          },
+          "settings": {
+            "label": "Tipo de solicitud",
+            "help_message": "",
+            "container_class": "",
+            "label_placement": "",
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "Campo obligatorio."
+              }
+            },
+            "conditional_logics": [],
+            "admin_field_label": "Tipo de solicitud",
+            "advanced_options": [
+              {
+                "label": "General",
+                "value": "General"
+              },
+              {
+                "label": "Climatización",
+                "value": "Climate"
+              },
+              {
+                "label": "Fontanería",
+                "value": "Plumbing"
+              },
+              {
+                "label": "Electricidad",
+                "value": "Lighting"
+              },
+              {
+                "label": "Acceso",
+                "value": "Access"
+              },
+              {
+                "label": "Limpieza",
+                "value": "Cleaning"
+              }
+            ]
+          },
+          "options": {
+            "General": "General",
+            "Climate": "Climatización",
+            "Plumbing": "Fontanería",
+            "Lighting": "Electricidad",
+            "Access": "Acceso",
+            "Cleaning": "Limpieza"
+          },
+          "editor_options": {
+            "title": "Dropdown",
+            "icon_class": "icon-caret-square-o-down",
+            "element": "select",
+            "template": "select"
+          },
+          "uniqElKey": "el_summit_issue"
+        },
+        {
+          "index": 6,
+          "element": "textarea",
+          "attributes": {
+            "name": "message",
+            "value": "",
+            "id": "",
+            "class": "",
+            "rows": 4,
+            "cols": 2
+          },
+          "settings": {
+            "container_class": "",
+            "label": "Detalles de la solicitud",
+            "admin_field_label": "Detalles de la solicitud",
+            "label_placement": "",
+            "help_message": "",
+            "validation_rules": {
+              "required": {
+                "value": true,
+                "message": "Campo obligatorio."
+              }
+            },
+            "conditional_logics": []
+          },
+          "editor_options": {
+            "title": "Text Area",
+            "icon_class": "ff-edit-textarea",
+            "template": "inputTextarea"
+          },
+          "uniqElKey": "el_summit_message"
+        }
+      ],
+      "submitButton": {
+        "uniqElKey": "el_1524065200616",
+        "element": "button",
+        "attributes": {
+          "type": "submit",
+          "class": ""
+        },
+        "settings": {
+          "align": "left",
+          "button_style": "default",
+          "container_class": "",
+          "help_message": "",
+          "background_color": "#1a7efb",
+          "button_size": "md",
+          "color": "#ffffff",
+          "button_ui": {
+            "type": "default",
+            "text": "Enviar solicitud",
+            "img_url": ""
+          }
+        },
+        "editor_options": {
+          "title": "Submit Button"
+        }
+      }
+    },
+    "formSettings": {
+      "confirmation": {
+        "redirectTo": "samePage",
+        "samePageFormBehavior": "hide_form",
+        "messageToShow": "Hemos recibido su solicitud."
+      }
+    }
+  }
+]
