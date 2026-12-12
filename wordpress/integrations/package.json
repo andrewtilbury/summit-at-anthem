@@ -1,0 +1,7 @@
+{
+  "name": "summit-consent",
+  "private": true,
+  "scripts": {"build": "esbuild consent.js --bundle --minify --outdir=build"},
+  "dependencies": {"vanilla-cookieconsent": "3.1.0"},
+  "devDependencies": {"esbuild": "0.25.12"}
+}
