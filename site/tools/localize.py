@@ -47,7 +47,7 @@ def translated(value):
         return 'Plano de la oficina '+intro.split()[1]+'. Medidas interiores estimadas: '+rooms
     return value
 
-ROOM_WORDS = [('upper-left','superior izquierdo'),('upper-right','superior derecho'),('lower-left','inferior izquierdo'),('lower-right','inferior derecho'),('upper-middle','superior central'),('private office','despacho privado'),('right private office','despacho derecho'),('open work area','zona abierta de trabajo'),('entry passage','pasillo de entrada'),('main section','sección principal'),('main bay','zona principal'),('widest spans','medidas máximas'),('open office','oficina abierta'),('upper bay','zona superior'),('center bay','zona central'),('entry bay','zona de entrada'),('kitchenette zone','zona de cocineta'),('conference room','sala de reuniones'),('reception','recepción'),('storage','almacén'),(' ft',' pies')]
+ROOM_WORDS = [('upper-left','superior izquierdo'),('upper-right','superior derecho'),('lower-left','inferior izquierdo'),('lower-right','inferior derecho'),('upper-middle','superior central'),('private office','despacho privado'),('right private office','despacho derecho'),('open work area','zona abierta de trabajo'),('entry passage','pasillo de entrada'),('main section','sección principal'),('main bay','zona principal'),('widest spans','medidas máximas'),('open office','oficina abierta'),('upper bay','zona superior'),('center bay','zona central'),('entry bay','zona de entrada'),('break area','zona de área de descanso'),('conference room','sala de reuniones'),('reception','recepción'),('storage','almacén'),(' ft',' pies')]
 
 def localize(source, page):
     def attr(match):

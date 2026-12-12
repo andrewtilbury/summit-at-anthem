@@ -35,9 +35,9 @@
       "locator": "locator-220.webp",
       "pdf": "suite-220.pdf",
       "title": "Three private offices",
-      "layout": "Three private offices, a private conference room, reception and a kitchenette.",
+      "layout": "Three private offices, a private conference room, reception and a break area.",
       "teamMin": 7,
-      "teamMax": 11,
+      "teamMax": 12,
       "leaseType": "Modified Gross",
       "rent": "$4,272 / month",
       "status": "Available",
@@ -48,7 +48,7 @@
       "monthlyRent": 4271.8,
       "privateOffices": 3,
       "conferenceRoom": true,
-      "kitchenArea": "Kitchenette"
+      "kitchenArea": "Break area"
     },
     {
       "suite": "230",
@@ -59,7 +59,7 @@
       "locator": "locator-230.webp",
       "pdf": "suite-230.pdf",
       "title": "Three private offices",
-      "layout": "Three private offices, a private conference room, reception and a kitchenette.",
+      "layout": "Three private offices, a private conference room, reception and a break area.",
       "teamMin": 8,
       "teamMax": 12,
       "leaseType": "Modified Gross",
@@ -72,7 +72,7 @@
       "monthlyRent": 4571.25,
       "privateOffices": 3,
       "conferenceRoom": true,
-      "kitchenArea": "Kitchenette"
+      "kitchenArea": "Break area"
     },
     {
       "suite": "240",
@@ -83,7 +83,7 @@
       "locator": "locator-240.webp",
       "pdf": "suite-240.pdf",
       "title": "Private conference room",
-      "layout": "Three private offices, a private conference room, reception and a kitchenette.",
+      "layout": "Three private offices, a private conference room, reception and a break area.",
       "teamMin": 8,
       "teamMax": 12,
       "leaseType": "Modified Gross",
@@ -96,7 +96,7 @@
       "monthlyRent": 4873.35,
       "privateOffices": 3,
       "conferenceRoom": true,
-      "kitchenArea": "Kitchenette"
+      "kitchenArea": "Break area"
     },
     {
       "suite": "250",
@@ -265,6 +265,14 @@
       "privateOffices": 3,
       "conferenceRoom": false,
       "kitchenArea": "None"
+    }
+  ],
+  "inquiryOnly": [
+    {
+      "suite": "290",
+      "floor": 2,
+      "teamMin": 6,
+      "teamMax": 6
     }
   ]
 }

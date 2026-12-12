@@ -32,8 +32,8 @@ COPPER = (0.60, 0.36, 0.24)
 # Public contacts: cevegas.com/contact-us/, cevegas.com/about/bobbi-miracleccim-resume/
 # and sior.com/viewprofile?PersonID=41610.
 BROKERS = [
-    ('Soozi Jones-Walker', 'NV B.0001635.CORP', 'soozi@cevegas.com'),
-    ('Bobbi Miracle', 'NV BS.0145625.PC', 'bobbi@cevegas.com'),
+    ('Soozi Jones Walker, CCIM, SIOR', 'NV B.0001635.CORP', 'soozi@cevegas.com'),
+    ('Bobbi Miracle, CCIM, SIOR', 'NV BS.0145625.PC', 'bobbi@cevegas.com'),
 ]
 
 
@@ -234,8 +234,8 @@ def render(suite, north, floor, serif, sans, logo, output, spanish=False):
          else f'{suite["rsf"]:,} estimated sq ft  ·  {suite["leaseType"]}'), 9.8, right=True)
     page.draw_line((35, 134), (577, 134), color=RULE, width=.6)
 
-    if suite.get('conferenceRoom') and suite.get('kitchenArea') == 'Kitchenette':
-        text(page, sans, (35, 152), 'Sala de reuniones privada y cocineta' if spanish else 'Private conference room and kitchenette', 9.8, color=MUTED)
+    if suite.get('conferenceRoom') and suite.get('kitchenArea') == 'Break area':
+        text(page, sans, (35, 152), 'Sala de reuniones privada y área de descanso' if spanish else 'Private conference room and break area', 9.8, color=MUTED)
 
     if n == '220':
         note = ('El plano de referencia muestra el fregadero en la parte superior central. No identifica la sala de reuniones.'

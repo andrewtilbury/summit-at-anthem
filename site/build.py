@@ -62,8 +62,8 @@ def header(tour_url, active, *, homepage=False):
 
 def brokerage():
     return '''<div class="leasing-credit"><strong>Commercial Executives Real Estate Services</strong>
-<span>Soozi Jones-Walker · NV B.0001635.CORP</span>
-<span>Bobbi Miracle · NV BS.0145625.PC</span><a href="tel:+17023164500">702-316-4500</a></div>'''
+<span>Soozi Jones Walker, CCIM, SIOR · NV B.0001635.CORP</span>
+<span>Bobbi Miracle, CCIM, SIOR · NV BS.0145625.PC</span><a href="tel:+17023164500">702-316-4500</a></div>'''
 
 footer_lockup = (OUT/'assets/summit-footer.svg').read_text().strip().replace('<svg ', '<svg aria-hidden="true" focusable="false" ', 1)
 
@@ -121,7 +121,7 @@ def suite_plan(suite):
     north = orientation['suites'].get(n, {}).get('north')
     bearing = compass(north) if north is not None else ''
     source = prefix + versioned_asset('plans/' + suite['plan'])
-    note = '<p class="micro">The reference plan shows the kitchenette sink at upper center. The private conference room location is unverified.</p>' if n == '220' else ''
+    note = '<p class="micro">The reference plan shows the break area sink at upper center. The private conference room location is unverified.</p>' if n == '220' else ''
     return f'''<figure class="suite-drawing"><figcaption>Suite plan{bearing}</figcaption>
 <div class="suite-art"><img src="{source}" alt="{esc(label)}" decoding="async" fetchpriority="high"></div>{note}</figure>'''
 
@@ -155,7 +155,7 @@ def suite_detail(s, *, drawer=False):
     amenities = []
     if s.get('conferenceRoom'):
         amenities.append('Private conference room')
-    if s.get('kitchenArea') in ('Kitchen', 'Kitchenette'):
+    if s.get('kitchenArea') in ('Kitchen', 'Break area'):
         amenities.append(s['kitchenArea'].lower())
     if amenities:
         facts.append(('In-suite amenities', ' and '.join(amenities)))
@@ -266,8 +266,9 @@ def floor_map(level, inventory_by_id):
             x, y = unit['label']
             label = f'<text x="{x}" y="{y}" font-size="{w*.014:.2f}" class="suite-map-number" aria-hidden="true">{n}</text>'
         s = inventory_by_id[n]
-        tip = f'Suite {n} · {s["rsf"]:,} estimated sq ft · {monthly_rent(s)} / month'
-        links.append(f'<a href="{suiteurl(s)}" data-select="{n}" aria-label="View Suite {n}"><title>{esc(tip)}</title><polygon points="{points}"/>{label}</a>')
+        url = suiteurl(s) if "rsf" in s else f"?suite={n}#tour"
+        tip = f'Suite {n} · {s["rsf"]:,} estimated sq ft · {monthly_rent(s)} / month' if 'rsf' in s else f'Suite {n}'
+        links.append(f'<a href="{url}" data-select="{n}" aria-label="View Suite {n}"><title>{esc(tip)}</title><polygon points="{points}"/>{label}</a>')
     landmarks = level.get('landmarks', [])
     markers = ''.join(f'<g class="waypoint" aria-hidden="true" transform="translate({pt["x"]} {pt["y"]})"><circle r="9"/><text y=".35em">{i}</text></g>' for i, pt in enumerate(landmarks,1))
     key = ''
@@ -282,13 +283,14 @@ def floor_map(level, inventory_by_id):
 
 def availability():
     inventory_by_id = {s['suite']: s for s in suites}
+    inquiries = inventory.get('inquiryOnly', [])
     tabs, views, rows = [], [], []
     for level in floor_maps:
         floor = level['floor']
-        count = sum(s['floor'] == floor for s in suites)
+        count = sum(s['floor'] == floor for s in suites + inquiries)
         name = floor_name(floor)
         tabs.append(f'<a href="?floor={floor}#floor-{floor}" data-floor-choice="{floor}">{name} <small>{count} available</small></a>')
-        views.append(floor_map(level,inventory_by_id))
+        views.append(floor_map(level, {**inventory_by_id, **{s['suite']: s for s in inquiries}}))
     for s in suites:
         n = s['suite']
         offices = s['privateOffices']
@@ -301,7 +303,7 @@ def availability():
         elif conference is None:
             features.append('Conference room: confirm with leasing')
         if kitchen is None:
-            features.append('Kitchen: confirm with leasing')
+            features.append('Break area: confirm with leasing')
         elif kitchen != 'None':
             features.append(kitchen)
         absent = '<span aria-hidden="true">—</span><span class="inventory-sr">None</span>'
@@ -313,14 +315,19 @@ def availability():
 <td>{s["rsf"]:,}</td><td class="inventory-extra">{offices}</td><td class="inventory-extra">{conference_text}</td>
 <td class="inventory-extra">{kitchen_text}</td><td class="inventory-extra">{esc(lease)}</td>
 <td>{esc(monthly_rent(s))}<small class="compact-lease">{esc(lease)}</small></td></tr>''')
+    for inquiry in inquiries:
+        number = esc(inquiry['suite'])
+        rows.append(f'''<tr id="suite-{number}" data-suite="{number}" data-floor="{inquiry['floor']}" data-min="{inquiry['teamMin']}" data-max="{inquiry['teamMax']}">
+<th scope="row"><a href="?suite={number}#tour">Suite {number}</a><small class="suite-status">Available</small></th>
+<td colspan="6">Contact leasing for pricing and suite details.</td></tr>''')
     choices = [('all','Any size')] + [(str(n),f'{n} people') for n in (2,4,6,8,10,12)]
     details = ''.join(f'<template id="detail-{s["suite"]}">{suite_detail(s, drawer=True)}</template>' for s in suites)
     return f'''<section class="availability pad" id="availability"><div class="section-intro"><h2>Available suites.</h2></div>
 <div class="floor-atlas" id="floor-plans"><nav class="floor-choices" aria-label="Choose a floor">{''.join(tabs)}</nav>{''.join(views)}</div>
 <div class="inventory-table" id="suite-list"><div class="inventory-heading"><h3>Suite availability</h3><div class="filters js-only">{select('fit','Team size',choices)}</div></div>
-<p class="inventory-count" role="status">{len(suites)} suites</p>
+<p class="inventory-count" role="status">{len(suites) + len(inquiries)} suites</p>
 <label class="inventory-view-choice"><input type="checkbox" aria-controls="suite-comparison"> Show all columns</label>
-<div class="inventory-scroll"><table id="suite-comparison"><thead><tr><th scope="col">Suite</th><th scope="col">Estimated square feet</th><th scope="col" class="inventory-extra">Private offices</th><th scope="col" class="inventory-extra">In-suite conference room</th><th scope="col" class="inventory-extra">In-suite kitchen</th><th scope="col" class="inventory-extra">Lease structure</th><th scope="col">Monthly rent</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<div class="inventory-scroll"><table id="suite-comparison"><thead><tr><th scope="col">Suite</th><th scope="col">Estimated square feet</th><th scope="col" class="inventory-extra">Private offices</th><th scope="col" class="inventory-extra">In-suite conference room</th><th scope="col" class="inventory-extra">In-suite break area</th><th scope="col" class="inventory-extra">Lease structure</th><th scope="col">Monthly rent</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <div class="empty" hidden><p>No suites match this team size on this floor.</p><button class="text-button" type="button" id="reset">Show all team sizes</button></div>
 <p class="micro">Monthly asking rents are subject to change.</p></div></section>
 {details}<dialog id="suite-drawer" class="suite-drawer" aria-labelledby="suite-drawer-heading">
@@ -332,11 +339,11 @@ hero = f'''<section class="film-hero" aria-labelledby="hero-title">
 <div class="film-canvas" aria-hidden="true">
 <picture><source media="(max-width: 650px)" srcset="assets/film/{esc(film['phonePoster'])}"><img src="assets/film/{esc(film['poster'])}" width="1600" height="900" alt="" fetchpriority="high"></picture>
 <video class="hero-video" muted playsinline loop preload="none" tabindex="-1" data-desktop="assets/film/{esc(film['desktop'])}" data-phone="assets/film/{esc(film['phone'])}"></video></div>
-<div class="film-copy"><h1 id="hero-title">Boutique executive suites in the heart of Henderson</h1><p>Fully renovated office space ranging from 350 to 2,000 square feet. Available for immediate occupancy.</p><a class="button film-cta action-hover" href="#tour"><span>Schedule a tour</span>{action_arrow}</a></div>
+<div class="film-copy"><h1 id="hero-title">Executive and Professional Offices</h1><p>Fully renovated mini-suites and larger offices in Henderson, ranging from 350 to 2,000 square feet. Available for immediate occupancy.</p><a class="button film-cta action-hover" href="#tour"><span>Schedule a tour</span>{action_arrow}</a></div>
 <button type="button" class="film-control" hidden aria-label="Pause video"><span aria-hidden="true"></span></button></section>'''
-spaces=f'''<section class="spaces pad" id="building"><figure>{pic("walk")}</figure><div class="space-story"><h2>Inside the building.</h2><p>Summit sits in Anthem Village, an established Henderson office park. The second floor has views of the Las Vegas Strip.</p><ul class="building-features"><li>Fully renovated in 2026</li><li>Top-of-the-line finishes throughout</li><li>Two shared kitchens and break rooms</li><li>Shared conference room</li><li>Under 10 minutes by car to Anthem, Seven Hills and MacDonald Highlands. About 10–15 minutes to DragonRidge and Ascaya.</li><li>Dedicated internet in each suite and Wi-Fi in shared spaces</li><li>Daily janitorial service and dedicated property management</li></ul></div></section>'''
+spaces=f'''<section class="spaces pad" id="building"><figure>{pic("walk")}</figure><div class="space-story"><h2>Inside the building.</h2><p>Summit sits in Anthem Village, an established Henderson office park. The second floor has views of the Las Vegas Strip.</p><ul class="building-features"><li>Fully renovated in 2026</li><li>Top-of-the-line finishes throughout</li><li>Two shared breakrooms</li><li>Fully remodeled multi-stall restrooms on each floor</li><li>Exterior building directory signage for all tenants</li><li>Shared conference room</li><li>Under 10 minutes by car to Anthem, Seven Hills and MacDonald Highlands. About 10–15 minutes to DragonRidge and Ascaya.</li><li>Dedicated internet in each suite and Wi-Fi in shared spaces</li><li>Daily janitorial service and dedicated property management</li></ul></div></section>'''
 tour=f'''<section class="tour pad" id="tour"><div class="tour-copy"><h2>Schedule a tour.</h2><div class="broker">{brokerage()}</div></div>{leasing_form()}</section>'''
-(OUT/'index.html').write_text(page('Boutique executive suites in the heart of Henderson','Explore boutique executive office suites at Summit at Anthem in Henderson, Nevada. See the shared amenities, compare floor plans and schedule a tour.',hero+spaces+location()+gallery()+availability()+tour,prefetch=True))
+(OUT/'index.html').write_text(page('Executive and Professional Offices','Explore mini-suites and larger professional offices at Summit at Anthem in Henderson, Nevada. See the shared amenities, compare floor plans and schedule a tour.',hero+spaces+location()+gallery()+availability()+tour,prefetch=True))
 (OUT/'gallery.html').write_text(page('Gallery','Photographs of the offices, shared spaces and grounds at Summit at Anthem in Henderson.',gallery_page(),active='gallery.html'))
 tenant=f'''<section class="utility-page pad"><div><h1>Maintenance<br>requests.</h1><p>For building or suite repairs, contact Regent Partners.</p><p class="micro">For an urgent building issue, use the after-hours contact in your tenant materials.</p></div><form class="inquiry" data-kind="maintenance"><div class="form-grid">{inp("suite","Suite number","text",True)}{inp("name","Name","text",True,"name")}{inp("email","Email","email",True,"email")}{inp("phone","Phone (optional)","tel",False,"tel")}{select("issue","Issue category",[("General","General maintenance"),("Climate","Heating or cooling"),("Plumbing","Plumbing"),("Lighting","Lighting or electrical"),("Access","Building access"),("Cleaning","Cleaning")])}<label class="wide">Issue description<textarea rows="4" name="message" required></textarea></label></div><p class="form-note">Use sample details. This test stays on your device. For repairs, call Regent Partners at <a href="tel:+17029145715">702-914-5715</a>. <a href="legal.html#privacy">How this form uses your information</a>.</p><button class="button dark action-hover" type="submit" disabled>Test maintenance request {action_arrow}</button><p class="form-status" role="status" tabindex="-1"></p><noscript>Enable JavaScript to test this form.</noscript></form></section>'''
 (OUT/'tenants.html').write_text(page('Tenant services','Maintenance request preview for current Summit at Anthem tenants.',tenant))

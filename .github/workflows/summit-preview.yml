@@ -1,0 +1,32 @@
+name: Deploy Summit WP Engine preview
+on:
+  push:
+    branches: [deploy/summit-preview]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: summit-wpengine-preview
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/deploy/summit-preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build local consent assets
+        working-directory: wordpress/integrations
+        run: npm ci && npm run build
+      - name: Check preview template and install SFTP client
+        run: |
+          php -l wordpress/integrations/deploy/form-frame.php
+          python -m pip install 'paramiko==3.5.1'
+      - name: Deploy to Summit preview theme
+        env:
+          SUMMIT_SFTP_USER: ${{ secrets.SUMMIT_SFTP_USER }}
+          SUMMIT_SFTP_PASSWORD: ${{ secrets.SUMMIT_SFTP_PASSWORD }}
+          SUMMIT_SFTP_HOST_SHA256: ${{ secrets.SUMMIT_SFTP_HOST_SHA256 }}
+        run: python wordpress/integrations/deploy/deploy.py

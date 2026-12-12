@@ -43,7 +43,7 @@ PLANS = {
             (984, 247, 984, 312, 90),
             (925, 395, 861, 395, 90, -90),
         ],
-        'note': ('Kitchenette', 445, 157),
+        'note': ('Break area', 445, 157),
         'names': [('Upper-left private office','Office',187,211),('Lower-left private office','Office',112,530),('Lower-right private office','Office',739,514),('Reception · main bay','Reception',766,240),('Open work area · main bay','Work area',398,492)],
     },
     '230': {
@@ -57,7 +57,7 @@ PLANS = {
             (984, 601, 984, 535, -90),
         ],
         'note': ('Pipe case',142,312),
-        'names': [('Upper-left private office','Office',130,186),('Lower-left private office','Office',185,493),('Upper-right private office','Office',814,205),('Open work area · main bay','Work area',427,227),('Reception · main bay','Reception',765,490),('Kitchenette zone','Kitchenette',468,513)],
+        'names': [('Upper-left private office','Office',130,186),('Lower-left private office','Office',185,493),('Upper-right private office','Office',814,205),('Open work area · main bay','Work area',427,227),('Reception · main bay','Reception',765,490),('Break area','Break area',468,513)],
     },
     '240': {
         'box': (2, 105, 1058, 525),
@@ -71,7 +71,7 @@ PLANS = {
             (1031, 445, 971, 445, -90),
             (1031, 578, 971, 578, 90),
         ],
-        'names': [('Upper-left private office','Office',168,242),('Upper-middle private office','Office',448,240),('Lower-left private office','Office',115,507),('Conference room','Conference',809,244),('Reception · main bay','Reception',773,489),('Kitchenette zone','Kitchenette',477,523)],
+        'names': [('Upper-left private office','Office',168,242),('Upper-middle private office','Office',448,240),('Lower-left private office','Office',115,507),('Conference room','Conference',809,244),('Reception · main bay','Reception',773,489),('Break area','Break area',477,523)],
     },
     '250': {
         'box': (282, 4, 498, 727),

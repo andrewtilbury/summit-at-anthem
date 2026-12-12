@@ -19,7 +19,7 @@
   function syncTourSuite() {
     if (!tourContext) return '';
     const requested = new URLSearchParams(location.search).get('suite');
-    const suite = requested && document.getElementById('detail-' + requested) ? requested : '';
+    const suite = requested && (/^\d{3}$/.test(requested) && document.getElementById('suite-' + requested)) ? requested : '';
     tourContext.hidden = !suite;
     tourContext.textContent = suite ? (es ? 'Visita a la oficina ' : 'Touring Suite ') + suite : '';
     return suite;
@@ -324,7 +324,7 @@
     }
 
     if (canSlide) {
-      suiteLinks.forEach(link => link.setAttribute('aria-haspopup','dialog'));
+      suiteLinks.filter(link => document.getElementById('detail-' + link.dataset.select)).forEach(link => link.setAttribute('aria-haspopup','dialog'));
       drawer.querySelector('.drawer-close').addEventListener('click', dismissSuite);
       drawer.addEventListener('cancel', event => {
         event.preventDefault();
@@ -384,7 +384,7 @@
         const url = new URL(link.getAttribute('href'), location.href);
         if (fit.value === 'all') url.searchParams.delete('fit');
         else url.searchParams.set('fit', fit.value);
-        link.setAttribute('href', url.pathname + url.search);
+        link.setAttribute('href', url.pathname + url.search + url.hash);
       }
     }
     function readLocation() {
@@ -463,7 +463,7 @@
         saveVisit({suite:link.dataset.select, floor, fit:fit.value, origin:atlas ? 'map' : 'list', y:window.scrollY});
       } else {
         const row = event.target.closest('tr[data-suite]');
-        if (row && !window.getSelection()?.toString()) row.querySelector('a').click();
+        if (row && !event.target.closest('a') && !window.getSelection()?.toString()) row.querySelector('a').click();
       }
     });
     readLocation();

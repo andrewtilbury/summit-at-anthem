@@ -1,0 +1,6 @@
+@font-face{font-family:Summit;src:url(neue-swiss-medium.woff2) format("woff2");font-display:swap}
+html,body{margin:0;padding:0;background:transparent;color:#282820;font:1rem/1.5 Summit,Arial,sans-serif}
+main{max-width:52rem;margin:0;padding:.35rem}
+main>p{font-size:.9rem;color:#504e48}
+.fluentform .ff-btn-submit{background:#302d28;color:white;border-radius:0;padding:.8rem 1.4rem}
+.fluentform input:focus-visible,.fluentform button:focus-visible,.fluentform textarea:focus-visible{outline:2px solid #97553d;outline-offset:2px}

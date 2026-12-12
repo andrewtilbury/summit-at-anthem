@@ -88,11 +88,11 @@
           "dimensions": "18 × 14 ft"
         },
         {
-          "name": "Kitchenette zone",
+          "name": "Break area",
           "dimensions": "11 × 9 ft"
         }
       ],
-      "note": "The open zones adjoin. Kitchenette dimensions include the counters.",
+      "note": "The open zones adjoin. Break area dimensions include the counters.",
       "sourcePage": 12,
       "usableSf": 1300,
       "scaleBarFt": 10,
@@ -122,11 +122,11 @@
           "dimensions": "17 × 12 ft"
         },
         {
-          "name": "Kitchenette zone",
+          "name": "Break area",
           "dimensions": "7 × 8 ft"
         }
       ],
-      "note": "Reception extends beyond the main bay. Kitchenette dimensions include the counters.",
+      "note": "Reception extends beyond the main bay. Break area dimensions include the counters.",
       "sourcePage": 13,
       "usableSf": 1404,
       "scaleBarFt": 10,
