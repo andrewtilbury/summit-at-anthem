@@ -267,12 +267,8 @@
       "kitchenArea": "None"
     }
   ],
-  "inquiryOnly": [
-    {
-      "suite": "290",
-      "floor": 2,
-      "teamMin": 6,
-      "teamMax": 6
-    }
+  "inquiryOnly": [],
+  "leasedSuites": [
+    "290"
   ]
 }
